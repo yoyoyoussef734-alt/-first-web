@@ -1,0 +1,28 @@
+const config = require('./config'); // loads .env first, before anything else reads settings
+
+const path = require('path');
+const express = require('express');
+const auth = require('./middleware/auth');
+
+const app = express();
+app.disable('x-powered-by');
+app.set('trust proxy', 1); // correct client IPs behind Render/Railway/nginx
+app.use(require('./middleware/security'));
+// Tour editor API: needs a bigger body limit (photos), so it is mounted before the small global parser.
+app.use('/admin/api', auth, express.json({ limit: '8mb' }), require('./routes/adminTours'));
+app.use(express.json({ limit: '20kb' }));
+app.use(express.urlencoded({ extended: false }));
+
+app.get('/health', (req, res) => res.json({ ok: true }));
+app.use('/api/inquiries', require('./routes/inquiries'));
+app.use('/api/reviews', require('./routes/reviews'));
+app.use('/api/tours', require('./routes/tours'));
+app.get('/admin/tours', auth, (req, res) => res.sendFile(path.join(__dirname, 'admin-ui', 'tours.html')));
+app.use('/admin/reviews', auth, require('./routes/adminReviews'));
+app.use('/admin', auth, require('./routes/admin'));
+app.get('/plan', (req, res) => res.redirect('/#plan'));
+// Only the public/ folder is ever served. Dot-files such as .env are refused even if one lands in there by mistake.
+app.use(express.static(path.join(__dirname, '..', 'public'), { dotfiles: 'deny' }));
+
+config.warnings.forEach((w) => console.warn('WARNING: ' + w));
+app.listen(config.port, () => console.log(`Site: http://localhost:${config.port}  Admin: http://localhost:${config.port}/admin`));
