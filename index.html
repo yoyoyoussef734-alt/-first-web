@@ -526,7 +526,7 @@ function nm(id,t){for(var i=0;i<D.length;i++)if(D[i].id==id)return D[i].x[lang][
 function updTr(t){var cs=trail.children;
 TRR.forEach(function(r,i){var c=cs[i],a=nm(r[0]),b=nm(r[1]);c.querySelector('.ra').textContent=a;c.querySelector('.rb').textContent=b;c.querySelector('.tt').textContent=t.ttype;c.querySelector('.tw').href=wal(t.trm.replace('{a}',a.replace(/^Il /,'')).replace('{b}',b.replace(/^Il /,'')))});
 var c=cs[TRR.length];c.querySelector('.tcn').textContent=t.tcust;c.querySelector('.tcd').textContent=t.tcustd;c.querySelector('.tw').href=wal(t.trmc)}
-/* Hero photo: used automatically when public/images/luxor-hero.jpg exists */
+/* Hero photo: used automatically when images/luxor-hero.jpg exists */
 (function(){var im=new Image();im.onload=function(){document.getElementById('top').classList.add('has-photo')};im.src='images/luxor-hero.jpg'})();
 render();
 function route(){var h=location.hash,p=h==='#plan',c=h.indexOf('#city-')==0,q=h.indexOf('#package-')==0,w=h.indexOf('#tour-')==0;
