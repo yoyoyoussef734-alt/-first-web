@@ -1,0 +1,33 @@
+CREATE TABLE IF NOT EXISTS settings (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS tours (
+  city TEXT NOT NULL,
+  id INTEGER NOT NULL,
+  position INTEGER NOT NULL,
+  payload TEXT NOT NULL,
+  PRIMARY KEY (city, id)
+);
+
+CREATE INDEX IF NOT EXISTS tours_city_position ON tours(city, position);
+
+CREATE TABLE IF NOT EXISTS tour_counters (
+  city TEXT PRIMARY KEY,
+  last_id INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS inquiries (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  created TEXT NOT NULL,
+  status TEXT NOT NULL,
+  payload TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS reviews (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  created TEXT NOT NULL,
+  status TEXT NOT NULL,
+  payload TEXT NOT NULL
+);

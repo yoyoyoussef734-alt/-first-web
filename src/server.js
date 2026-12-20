@@ -22,7 +22,7 @@ app.get('/admin/logout', auth, (req, res) => {
   auth.clearSession(res);
   res.redirect('/login?returnUrl=%2Fadmin');
 });
-app.get('/admin/tours', auth, (req, res) => res.sendFile(path.join(__dirname, 'admin-ui', 'tours.html')));
+app.get('/admin/tours', auth, (req, res) => res.sendFile(path.join(__dirname, '..', 'public', 'admin', 'tours.html')));
 app.use('/admin/reviews', auth, require('./routes/adminReviews'));
 app.use('/admin', auth, require('./routes/admin'));
 app.use('/admin', auth, (req, res) => res.status(404).send('Admin page not found'));

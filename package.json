@@ -5,7 +5,6 @@
   "description": "Tourism website and admin panel",
   "main": "src/server.js",
   "scripts": {
-    "prestart": "node src/prepare-data.js",
     "start": "node src/server.js"
   },
   "dependencies": {
