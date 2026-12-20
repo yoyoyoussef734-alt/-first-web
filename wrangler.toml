@@ -15,7 +15,7 @@ html_handling = "none"
 [[d1_databases]]
 binding = "DB"
 database_name = "nile-sea-journeys"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "2e00d732-61d5-4962-ab22-fa7a088bc134"
 migrations_dir = "migrations"
 
 [[r2_buckets]]
