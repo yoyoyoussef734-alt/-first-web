@@ -21,6 +21,7 @@ app.get('/admin/tours', auth, (req, res) => res.sendFile(path.join(__dirname, 'a
 app.use('/admin/reviews', auth, require('./routes/adminReviews'));
 app.use('/admin', auth, require('./routes/admin'));
 app.get('/plan', (req, res) => res.redirect('/#plan'));
+app.use('/images', express.static(process.env.IMAGES_DIR || path.join(__dirname, '..', 'public', 'images'), { dotfiles: 'deny' }));
 // Only the public/ folder is ever served. Dot-files such as .env are refused even if one lands in there by mistake.
 app.use(express.static(path.join(__dirname, '..', 'public'), { dotfiles: 'deny' }));
 
