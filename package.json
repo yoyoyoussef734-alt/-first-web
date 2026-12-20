@@ -1,0 +1,15 @@
+{
+  "name": "-first-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tourism website and admin panel",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "nodemailer": "^7.0.12"
+  }
+}

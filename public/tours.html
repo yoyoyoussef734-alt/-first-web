@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edit tours</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#f2f6f7;color:#102a43}
+header{background:#0f3b5f;color:#fff;padding:12px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+header b{font-size:1.1rem;margin-right:auto}header a{color:#fff;opacity:.9;text-decoration:none}header a:hover{text-decoration:underline}
+main{max-width:980px;margin:0 auto;padding:20px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{border:1px solid #c9d6de;background:#fff;border-radius:8px;padding:8px 14px;cursor:pointer;font:inherit}
+.tabs button.on{background:#0f3b5f;color:#fff;border-color:#0f3b5f}
+.bar{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+button.pri{background:#b9832f;color:#fff;border:0;border-radius:8px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
+button.sec{background:#fff;border:1px solid #b9c7d1;border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit}
+button.danger{color:#a12622;border-color:#e1b4b2}
+#status{color:#52667a}#status.err{color:#a12622;font-weight:600}
+ul{list-style:none;margin:0;padding:0}
+li.row{background:#fff;border:1px solid #d5e0e6;border-radius:10px;padding:10px 14px;margin-bottom:8px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+li.row .t{flex:1;min-width:200px}li.row .t small{display:block;color:#52667a}
+.badge{font-size:.75rem;border-radius:99px;padding:2px 9px;background:#e3efe6;color:#1f6b3a}.badge.off{background:#f1e1e0;color:#a12622}
+section#editor{background:#fff;border:1px solid #d5e0e6;border-radius:12px;padding:18px;margin-top:18px}
+label{display:block;font-size:.85rem;margin:10px 0 3px;color:#3b5368}
+input[type=text],input[type=number],select,textarea{width:100%;padding:9px;border:1px solid #b9c7d1;border-radius:6px;font:inherit;background:#fff;color:inherit}
+textarea{min-height:84px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.ltabs{display:flex;gap:6px;margin:16px 0 4px}.ltabs button{border:1px solid #c9d6de;background:#eef3f6;border-radius:6px;padding:5px 14px;cursor:pointer;font:inherit}.ltabs button.on{background:#0f3b5f;color:#fff}
+.photos{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+figure{margin:0;width:150px;border:1px solid #d5e0e6;border-radius:8px;overflow:hidden;background:#fafcfd}
+figure img{width:100%;height:96px;object-fit:cover;display:block}
+figure div{display:flex;justify-content:space-between;padding:4px}figure span{font-size:.75rem;color:#52667a;padding:0 6px}
+.actions{display:flex;gap:10px;margin-top:18px;align-items:center}
+.hint{color:#6b7f90;font-size:.8rem}
+</style></head><body>
+<header><b>Edit tours</b><a href="/admin">Inquiries</a><a href="/admin/reviews">Reviews</a><a href="/" target="_blank" rel="noopener">View site</a></header>
+<main>
+<div class="tabs" id="cities"></div>
+<div class="bar"><button class="pri" id="add" type="button">+ Add tour</button><span id="status"></span></div>
+<ul id="list"></ul>
+<section id="editor" hidden>
+ <h2 id="etitle" style="margin:0 0 6px;font-size:1.2rem"></h2>
+ <div class="grid">
+  <div><label for="fdur">Length (days; 0.5 = half day)</label><input id="fdur" type="number" min="0.5" max="60" step="0.5"></div>
+  <div><label for="fkind">Type of tour</label><select id="fkind"><option value="l">On land (temples, city, desert)</option><option value="s">At sea (snorkeling, diving, boat)</option></select></div>
+  <div><label for="fpub">Visible on the website</label><select id="fpub"><option value="1">Yes, show it</option><option value="0">No, hide it</option></select></div>
+ </div>
+ <div class="ltabs" id="ltabs"></div>
+ <div id="langfields"></div>
+ <label>Photos <span class="hint">(the first photo is the main one; with 2 or more the tour page becomes a slideshow, up to 8)</span></label>
+ <div class="photos" id="photos"></div>
+ <input id="fupload" type="file" accept="image/*" multiple>
+ <div class="actions"><button class="pri" id="save" type="button">Save tour</button><button class="sec" id="cancel" type="button">Close</button><span class="hint">Texts with a | sign will have it replaced.</span></div>
+</section>
+</main>
+<script src="tours-data.js"></script>
+<script>
+var LANGS=[['en','English'],['tr','Türkçe'],['it','Italiano']],NAMES={cairo:'Cairo',luxor:'Luxor',aswan:'Aswan',hurghada:'Hurghada',marsa:'Marsa Alam',sharm:'Sharm el-Sheikh'};
+var data=null,city=null,cur=null,lang='en',$=function(id){return document.getElementById(id)};
+function h(tag,props,kids){var e=document.createElement(tag);for(var k in (props||{})){if(k==='text')e.textContent=props[k];else if(k.slice(0,2)==='on')e[k]=props[k];else e.setAttribute(k,props[k])}(kids||[]).forEach(function(c){if(c)e.appendChild(c)});return e}
+function say(m,err){var s=$('status');s.textContent=m||'';s.className=err?'err':''}
+var STORE='nileSeaTours';
+function clone(v){return JSON.parse(JSON.stringify(v))}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(data));return true}catch(e){throw new Error('Could not save: browser storage may be full. Try smaller photos.')}}
+async function api(method,url,body){
+ body=body||{};
+ if(method==='GET'&&url==='/admin/api/tours')return{tours:data};
+ var parts=url.split('/');
+ if(method==='POST'&&url==='/admin/api/photo')return{path:body.dataUrl};
+ if(method==='POST'&&url.indexOf('/admin/api/tours/')===0&&!url.endsWith('/move')){
+  var cityName=parts[4],list=data[cityName],max=0;list.forEach(function(t){max=Math.max(max,+t.id||0)});
+  var t={id:max+1,dur:1,kind:'l',published:false,photos:[],en:{title:'',desc:'',overview:'',h:['','','']},tr:{title:'',desc:'',overview:'',h:['','','']},it:{title:'',desc:'',overview:'',h:['','','']}};
+  list.push(t);save();return t;
+ }
+ if(method==='POST'&&url.endsWith('/move')){
+  var cityName=parts[4],id=+parts[5],d=+body.dir,list=data[cityName],i=-1;
+  list.forEach(function(t,n){if(t.id===id)i=n});var j=i+d;if(i<0||j<0||j>=list.length)return{};
+  var tmp=list[i];list[i]=list[j];list[j]=tmp;save();return{};
+ }
+ if(method==='PUT'){
+  var cityName=parts[4],id=+parts[5],i=-1;data[cityName].forEach(function(t,n){if(t.id===id)i=n});
+  if(i<0)throw new Error('Tour not found');data[cityName][i]=clone(body);save();return clone(body);
+ }
+ if(method==='DELETE'){
+  var cityName=parts[4],id=+parts[5],i=-1;data[cityName].forEach(function(t,n){if(t.id===id)i=n});
+  if(i>=0)data[cityName].splice(i,1);save();return{};
+ }
+ throw new Error('Unsupported action');
+}
+async function load(keep){
+ try{data=JSON.parse(localStorage.getItem(STORE)||'null')}catch(e){data=null}
+ if(!data)data=clone(window.NILE_SEA_TOURS||{});
+ if(!city)city=Object.keys(data)[0];
+ drawCities();drawList()
+}
+function drawCities(){var box=$('cities');box.textContent='';Object.keys(data).forEach(function(c){box.appendChild(h('button',{type:'button',class:c===city?'on':'',text:NAMES[c]||c,onclick:function(){city=c;cur=null;$('editor').hidden=true;drawCities();drawList()}}))})}
+function drawList(){var ul=$('list');ul.textContent='';data[city].forEach(function(t,i){
+ var row=h('li',{class:'row'},[
+  h('div',{class:'t'},[h('b',{text:t.en.title||'(no title)'}),h('small',{text:(t.dur===0.5?'Half day':t.dur+(t.dur===1?' day':' days'))+' · '+t.photos.length+' photo'+(t.photos.length===1?'':'s')})]),
+  h('span',{class:'badge'+(t.published?'':' off'),text:t.published?'Visible':'Hidden'}),
+  h('button',{class:'sec',type:'button',text:'Edit',onclick:function(){edit(t)}}),
+  h('button',{class:'sec',type:'button',text:'↑',title:'Move up',onclick:function(){move(t,-1)}}),
+  h('button',{class:'sec',type:'button',text:'↓',title:'Move down',onclick:function(){move(t,1)}}),
+  h('button',{class:'sec danger',type:'button',text:'Delete',onclick:function(){del(t)}})]);
+ ul.appendChild(row)});
+ if(!data[city].length)ul.appendChild(h('li',{class:'row',text:'No tours here yet. Press "Add tour".'}))}
+async function move(t,d){try{await api('POST','/admin/api/tours/'+city+'/'+t.id+'/move',{dir:d});await load()}catch(e){say(e.message,1)}}
+async function del(t){if(!confirm('Delete "'+t.en.title+'" for good?'))return;try{await api('DELETE','/admin/api/tours/'+city+'/'+t.id);if(cur&&cur.id===t.id){cur=null;$('editor').hidden=true}say('Deleted.');await load()}catch(e){say(e.message,1)}}
+$('add').onclick=async function(){try{var t=await api('POST','/admin/api/tours/'+city);await load();edit(t);say('New tour created. Fill it in and press Save (it stays hidden until you set it to visible).')}catch(e){say(e.message,1)}};
+function edit(t){cur=JSON.parse(JSON.stringify(t));lang='en';$('editor').hidden=false;$('etitle').textContent='Editing: '+(t.en.title||'new tour')+' ('+NAMES[city]+')';
+ $('fdur').value=cur.dur;$('fkind').value=cur.kind;$('fpub').value=cur.published?'1':'0';drawLangs();drawPhotos();$('editor').scrollIntoView({behavior:'smooth'})}
+function drawLangs(){var tabs=$('ltabs');tabs.textContent='';LANGS.forEach(function(l){tabs.appendChild(h('button',{type:'button',class:l[0]===lang?'on':'',text:l[1],onclick:function(){lang=l[0];drawLangs()}}))});
+ var box=$('langfields');box.textContent='';var d=cur[lang];
+ function field(label,key,val,area,i){var inp=h(area?'textarea':'input',area?{}:{type:'text'});inp.value=val||'';inp.oninput=function(){if(i===undefined)cur[lang][key]=inp.value;else cur[lang].h[i]=inp.value};box.appendChild(h('label',{text:label}));box.appendChild(inp)}
+ var note=lang==='en'?'':' (empty = English is shown)';
+ field('Title'+note,'title',d.title);field('Short description (shown in the list)'+note,'desc',d.desc,true);field('Overview (top of the tour page)'+note,'overview',d.overview,true);
+ for(var i=0;i<3;i++)field('Highlight '+(i+1)+note,'h',d.h[i],false,i)}
+function drawPhotos(){var box=$('photos');box.textContent='';cur.photos.forEach(function(p,i){
+ box.appendChild(h('figure',{},[h('img',{src:(/^data:image|^https?:\/\//.test(p)?p:'images/'+p),alt:''}),h('div',{},[
+  h('button',{class:'sec',type:'button',text:'◀',onclick:function(){swap(i,-1)}}),h('span',{text:i===0?'main':(i+1)}),
+  h('button',{class:'sec',type:'button',text:'▶',onclick:function(){swap(i,1)}}),
+  h('button',{class:'sec danger',type:'button',text:'✕',onclick:function(){cur.photos.splice(i,1);drawPhotos()}})])]))});
+ if(!cur.photos.length)box.appendChild(h('span',{class:'hint',text:'No photos yet. The city photo is used instead.'}))}
+function swap(i,d){var j=i+d;if(j<0||j>=cur.photos.length)return;var t=cur.photos[i];cur.photos[i]=cur.photos[j];cur.photos[j]=t;drawPhotos()}
+async function toJpeg(file){var bmp=await createImageBitmap(file);var sc=Math.min(1,1800/Math.max(bmp.width,bmp.height));var c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return c.toDataURL('image/jpeg',0.85)}
+$('fupload').onchange=async function(){var files=[].slice.call(this.files);this.value='';
+ for(var f of files){if(cur.photos.length>=8){say('A tour can have up to 8 photos.',1);break}try{say('Uploading '+f.name+'...');var r=await api('POST','/admin/api/photo',{dataUrl:await toJpeg(f)});cur.photos.push(r.path);drawPhotos();say('Photo added. Press Save tour to keep it.')}catch(e){say(e.message,1)}}};
+$('fdur').oninput=function(){cur.dur=+this.value};$('fkind').onchange=function(){cur.kind=this.value};$('fpub').onchange=function(){cur.published=this.value==='1'};
+$('save').onclick=async function(){try{cur.dur=+$('fdur').value||1;var t=await api('PUT','/admin/api/tours/'+city+'/'+cur.id,cur);cur=JSON.parse(JSON.stringify(t));say('Saved. The website shows it right away.');await load();$('etitle').textContent='Editing: '+t.en.title+' ('+NAMES[city]+')'}catch(e){say(e.message,1)}};
+$('cancel').onclick=function(){cur=null;$('editor').hidden=true;say('')};
+load().catch(function(e){say(e.message,1)});
+</script></body></html>

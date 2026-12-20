@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nile &amp; Sea Journeys</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f2f6f7;--surface:#fff;--ink:#102a43;--muted:#52667a;--line:#d5e0e6;--nile:#0f3b5f;--sea:#0d8f8b;--gold:#b9832f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1b2b;--surface:#11283d;--ink:#e8f0f5;--muted:#9fb3c4;--line:#24415a;--nile:#0b2a45;--sea:#32c3bd;--gold:#e0ae5a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1b2b;--surface:#11283d;--ink:#e8f0f5;--muted:#9fb3c4;--line:#24415a;--nile:#0b2a45;--sea:#32c3bd;--gold:#e0ae5a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.15;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{background:var(--nile);color:#fff}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:12px;padding-bottom:12px;gap:14px;flex-wrap:wrap}
+.logo{font-family:Marcellus,Georgia,serif;font-size:1.25rem;text-decoration:none}
+nav{display:flex;align-items:center;gap:18px}
+nav a{text-decoration:none;font-size:.95rem;opacity:.9}
+nav a:hover{opacity:1;text-decoration:underline}
+.lang{display:flex;gap:4px}
+.lang button{background:transparent;color:#fff;border:1px solid #ffffff66;border-radius:6px;padding:4px 10px;font:600 .85rem Figtree,sans-serif;cursor:pointer}
+.lang button[aria-pressed="true"]{background:#fff;color:#0f3b5f}
+.hero{background:linear-gradient(#f0b46a 0%,#f7d9a0 55%,#fbe9c6 100%);color:#102a43;position:relative;overflow:hidden}
+.hero .wrap{padding-top:64px;padding-bottom:180px;position:relative;z-index:2}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);max-width:15ch}
+.hero p{max-width:46ch;font-size:1.1rem;margin:16px 0 26px}
+.hero svg{position:absolute;left:0;bottom:0;width:100%;height:190px;z-index:1}
+.hero.has-photo{background:linear-gradient(rgba(8,24,40,.55),rgba(8,24,40,.2) 45%,rgba(8,24,40,.7)),url(images/luxor-hero.jpg) center/cover no-repeat;color:#fff}
+.hero.has-photo svg{display:none}
+.hero.has-photo .wrap{padding-top:110px;padding-bottom:120px}
+.hero.has-photo h1,.hero.has-photo p{text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.hero.has-photo .btn{background:#e0ae5a;color:#102a43}
+.hero.has-photo .btn:hover{background:#f0c070}
+.btn{display:inline-block;background:var(--nile);color:#fff;border:0;padding:13px 24px;border-radius:6px;font:600 1rem Figtree,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#16507f}
+section{padding:64px 0}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:10px}
+.lead{color:var(--muted);max-width:60ch;margin:0 0 28px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tab{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 12px;font:400 1.2rem Marcellus,Georgia,serif;color:var(--muted);cursor:pointer;text-align:left}
+.tab small{display:block;font:500 .8rem Figtree,sans-serif}
+.tab[aria-selected="true"]{color:var(--ink);box-shadow:inset 0 4px 0 var(--c)}
+.panel{margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.art{min-height:300px;background:var(--grad)}
+.art.has-photo{background-size:cover;background-position:center}.art.has-photo svg{display:none}
+.art svg{width:100%;height:100%;display:block}
+.info{padding:28px}
+.info h3{font-size:1.7rem;margin-bottom:6px}
+.info ul{padding-left:18px;margin:14px 0}
+.facts{display:flex;gap:22px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;margin-top:16px;font-size:.92rem}
+.facts b{display:block;font-weight:600}
+.facts span{color:var(--muted)}
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column}
+.card h3{font-size:1.35rem;margin-bottom:6px}
+.card p{color:var(--muted);margin:0 0 14px;flex:1}
+.price{font:400 1.5rem Marcellus,Georgia,serif;color:var(--gold)}
+.price small{font:400 .85rem Figtree,sans-serif;color:var(--muted)}
+.contact{background:var(--nile);color:#fff}
+.contact .lead{color:#c5d6e3}
+.f{display:grid;gap:18px;max-width:820px}
+.f label{display:block;font-size:.9rem;margin-bottom:4px}
+.f input,.f select{width:100%;padding:11px;border-radius:6px;border:1px solid #4b6c88;background:#fff;color:#102a43;font:inherit}
+.f .full{grid-column:1/-1}
+.f fieldset{border:1px solid #4b6c88;border-radius:10px;padding:16px 18px 18px;margin:0;min-width:0}
+.f legend{font:400 1.15rem Marcellus,Georgia,serif;padding:0 8px;color:#e0ae5a}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 8px 12px;border:1px solid #4b6c88;border-radius:14px;background:rgba(255,255,255,.05);cursor:pointer;text-align:center;font-size:.92rem;line-height:1.25;margin:0;user-select:none;transition:transform .18s,box-shadow .18s,border-color .18s,background .18s}
+.f .tile input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+#dch .tile{padding:16px 10px;min-height:58px;justify-content:center}
+.tile .ic{font-size:1.9rem;line-height:1;transition:transform .18s}
+.tile .ck{position:absolute;top:7px;right:7px;width:20px;height:20px;border-radius:50%;background:#102a43;color:#e0ae5a;font-size:.75rem;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.4);transition:all .18s}
+.tile:hover{transform:translateY(-3px);border-color:#e0ae5a;background:rgba(255,255,255,.1)}
+.tile:hover .ic{transform:scale(1.15) rotate(-4deg)}
+.tile:has(input:checked){background:linear-gradient(145deg,#e0ae5a,#f4cf88);border-color:#f4cf88;color:#102a43;font-weight:600;box-shadow:0 8px 22px rgba(224,174,90,.35)}
+.tile:has(input:checked) .ck{opacity:1;transform:scale(1)}
+.tile:has(input:focus-visible){outline:3px solid #32c3bd;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.tile,.tile .ic,.tile .ck{transition:none}.tile:hover{transform:none}}
+.f textarea{width:100%;padding:11px;border-radius:6px;border:1px solid #4b6c88;background:#fff;color:#102a43;font:inherit;resize:vertical;min-height:130px}
+.btn.gold{background:#e0ae5a;color:#102a43}
+.btn.gold:hover{background:#ecc07a}
+#msg{margin-top:14px;min-height:1.6em;font-weight:600}
+footer{padding:26px 0;color:var(--muted);font-size:.9rem;text-align:center}
+@media (max-width:760px){.panel,.pk,.f{grid-template-columns:1fr}.tabs{grid-template-columns:repeat(2,1fr)}.art{min-height:200px}nav .links{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:.9rem}.f .chk input{width:auto;margin-top:5px}.priv{font-size:.88rem;color:#c5d6e3}.priv summary{cursor:pointer}.btn.wa{background:#25d366;color:#08311a;margin-left:10px}.btn.wa:hover{background:#3ee07e}
+.hide{display:none!important}.back{display:inline-block;margin-bottom:18px;color:#c5d6e3;text-decoration:none}.back:hover{text-decoration:underline}.band{background:var(--surface);border-top:1px solid var(--line);text-align:center}.band h2{margin-bottom:18px}
+.railhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.arrows{display:flex;gap:8px;margin-bottom:28px}
+.arr{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.4rem;line-height:1;cursor:pointer}
+.arr:hover{border-color:var(--gold);color:var(--gold)}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.ccard{flex:0 0 min(270px,76vw);scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cimg{height:170px;background-size:cover;background-position:center;overflow:hidden}
+.cimg svg{width:100%;height:100%;display:block}
+.cimg.has-photo svg{display:none}
+.cimg.big{height:clamp(180px,32vw,300px);border-radius:14px}
+.crow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px}
+.cn{display:block;font:400 1.25rem Marcellus,Georgia,serif}
+.ct{color:var(--muted);font-size:.85rem;font-weight:400}
+.btn.view,.btn.ask{background:var(--gold);color:#102a43}
+.btn.view{padding:9px 18px}
+.btn.view:hover,.btn.ask:hover{filter:brightness(1.1);background:var(--gold)}
+.back2{display:inline-block;margin-bottom:16px;color:var(--muted);text-decoration:none}
+.back2:hover{text-decoration:underline}
+.cityname{font-size:clamp(2rem,5vw,3rem);margin:18px 0 6px}
+.cnt{color:var(--gold);font-weight:600;margin:0 0 18px}
+.tour{display:flex;gap:16px;justify-content:space-between;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.tour h3{font-size:1.2rem;margin:2px 0}
+.tour p{margin:4px 0 0;color:var(--muted)}
+.timg{flex:0 0 130px;height:96px;border-radius:10px;background-size:cover;background-position:center;overflow:hidden}.timg svg{width:100%;height:100%;display:block}.timg.has-photo svg{display:none}.tour .tx{flex:1}
+.dur{font-size:.8rem;color:var(--gold);font-weight:600}
+@media (max-width:760px){.tour{flex-direction:column;align-items:flex-start}.timg{flex:none;width:100%;height:150px}.arrows{display:none}}
+.band .btn.gold{padding:14px 32px;font-size:1.05rem;box-shadow:0 8px 22px rgba(224,174,90,.4)}.band .btn.gold:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(224,174,90,.5)}
+.wafab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:50;animation:wapulse 2.4s infinite;transition:transform .18s}
+.wafab svg{width:34px;height:34px}
+.wafab:hover{transform:scale(1.1)}
+@keyframes wapulse{0%{box-shadow:0 6px 18px rgba(0,0,0,.3),0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 6px 18px rgba(0,0,0,.3),0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 6px 18px rgba(0,0,0,.3),0 0 0 0 rgba(37,211,102,0)}}
+@media (prefers-reduced-motion:reduce){.wafab{animation:none}}
+.card .btn.view{margin-top:14px;align-self:flex-start;padding:10px 20px}
+.cimg.big.xl{height:clamp(280px,55vw,640px);background-size:contain;background-repeat:no-repeat;background-color:#102a43}
+.pfacts{display:flex;gap:28px;flex-wrap:wrap;margin:6px 0 24px}
+.pfacts b{display:block}.pfacts span{color:var(--muted);font-size:.9rem}
+#pkview h2{margin:28px 0 14px}
+.day{display:flex;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+.dn{flex:0 0 64px;color:var(--gold);font-weight:600}
+.day h3{font-size:1.15rem;margin:0 0 2px}.day p{margin:0;color:var(--muted)}
+.inc{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.inc li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.inc li::before{content:"✓ ";color:var(--gold);font-weight:700}
+.bigbtn{margin-top:26px;padding:15px 34px;font-size:1.05rem}
+.tour{cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.tour:hover{border-color:var(--gold);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.tl{color:inherit;text-decoration:none}.tl:hover{text-decoration:underline}
+.more{display:inline-block;margin-top:6px;color:var(--gold);font-weight:600;font-size:.9rem}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.acts .btn{display:inline-flex;align-items:center;justify-content:center;line-height:1.2;font-family:Figtree,sans-serif}.acts .bigbtn{margin-top:0}
+.btn.outl{background:transparent;color:var(--ink);border:2px solid var(--gold)}
+.btn.outl:hover{background:var(--gold);color:#102a43}
+#tview h2{margin:28px 0 14px}
+.note{margin:18px 0 0;padding:14px 18px;border:1px dashed var(--gold);border-radius:12px;color:var(--muted);font-size:.95rem}.note a{color:var(--gold);font-weight:600;text-decoration:none}.note a:hover{text-decoration:underline}
+.reviews{border-top:1px solid var(--line)}
+.revgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:26px}
+.rev{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.rev p{margin:0;flex:1}
+.stars{color:var(--gold);letter-spacing:2px;font-size:1.1rem}
+.who b{display:block}.who span{color:var(--muted);font-size:.88rem}
+.tag{position:absolute;top:12px;right:12px;font-size:.7rem;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--muted)}
+.revacts{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.revwa{color:var(--gold);font-weight:600;text-decoration:none}.revwa:hover{text-decoration:underline}
+.revform{margin-top:22px;max-width:760px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.rf label{display:block;font-size:.9rem;margin:12px 0 4px}
+.rf .row label{margin-top:0}
+.rf input:not([type=checkbox]),.rf textarea{width:100%;padding:11px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.rf textarea{resize:vertical;min-height:110px}
+.rvrate{margin:14px 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.st{background:none;border:0;font-size:1.9rem;line-height:1;color:var(--line);cursor:pointer;padding:0 2px}
+.st.on{color:var(--gold)}.st:hover{transform:scale(1.15)}
+.rf .chk2{display:flex;gap:8px;align-items:flex-start;margin:14px 0}
+.rf .chk2 input{margin-top:4px}
+#revmsg{margin-top:12px;min-height:1.6em;font-weight:600}
+.slider{position:relative}
+.slider .cimg{transition:opacity .2s}
+.sl{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:1.6rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.sl:hover{background:rgba(0,0,0,.65)}.sl.prev{left:12px}.sl.next{right:12px}.sl[hidden]{display:none}
+.dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:8px}
+.dt{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.6);cursor:pointer;transition:width .2s}
+.dt.on{background:#fff;width:24px;border-radius:6px}
+.contactbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+.contactbar a{display:inline-flex;align-items:center;gap:6px;color:inherit;text-decoration:none}
+.contactbar a:hover{color:var(--gold)}
+.contactbar svg{width:16px;height:16px;flex:none}
+.cbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.cbtns .btn{margin-top:0!important;padding:9px 12px;font-size:.9rem}
+.troute{height:124px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;text-align:center;padding:10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.troute svg{width:34px;height:34px;opacity:.92}
+.rt{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font:400 1.15rem Marcellus,Georgia,serif}
+.rt i{font-style:normal;opacity:.85}
+.tcard .tt{color:var(--muted);font-size:.85rem;font-weight:400;display:block;max-width:150px}
+.tcard .btn{padding:9px 14px;font-size:.9rem;white-space:nowrap}.tcard .crow{flex-direction:column;align-items:flex-start;gap:12px}.tcard .tt{max-width:none}
+/* wider layout: use the full width on large screens */
+.wrap{max-width:1280px}
+.lead{max-width:none}
+.hero h1{max-width:22ch}.hero p{max-width:64ch}
+.f{max-width:none}.revform{max-width:none}
+.tours{display:grid;gap:12px}
+.tours .tour{margin-bottom:0}
+@media (min-width:761px){.timg{flex:0 0 150px;height:110px}}
+@media (min-width:1180px){.tours{grid-template-columns:repeat(2,minmax(0,1fr))}.tours .tour .btn.ask{padding:9px 12px;font-size:.88rem}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="#top">Nile &amp; Sea Journeys</a>
+<nav><span class="links"><a href="#destinations" data-i="n1"></a> &nbsp; <a href="#packages" data-i="n2"></a> &nbsp; <a href="#plan" data-i="n3"></a> &nbsp; <a href="/admin/tours">Admin</a></span>
+<div class="lang" id="lang"><button data-l="en">EN</button><button data-l="tr">TR</button><button data-l="it">IT</button></div></nav>
+</div></header>
+
+<main id="home">
+<div class="hero" id="top">
+<div class="wrap"><h1 data-i="h1"></h1><p data-i="hp"></p><a class="btn" href="#plan" data-i="cta"></a></div>
+<svg viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true">
+<circle cx="900" cy="60" r="46" fill="#e8643c"/>
+<path d="M0 120 Q200 60 420 110 T820 100 T1200 90 V190 H0Z" fill="#d99a52"/>
+<path d="M0 150 Q300 100 600 140 T1200 130 V190 H0Z" fill="#b97a3a"/>
+<path d="M0 178 Q300 150 600 170 T1200 165 V190 H0Z" fill="#0f3b5f"/>
+<path d="M152 96v46" stroke="#6b4a22" stroke-width="5"/><path d="M152 96l-30 -10m30 10l28 -12m-28 12l-22 14m22 -14l24 12" stroke="#3d6b2e" stroke-width="5" fill="none"/>
+</svg>
+</div>
+
+<section id="destinations"><div class="wrap">
+<h2 data-i="h2d"></h2><p class="lead" data-i="ld"></p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="panel" id="panel" role="tabpanel"></div>
+</div></section>
+
+<section id="cities" style="padding-top:0"><div class="wrap">
+<div class="railhead"><div><h2 data-i="h2cities"></h2><p class="lead" data-i="lcities"></p></div>
+<div class="arrows"><button class="arr" id="rprev" type="button" aria-label="Previous">‹</button><button class="arr" id="rnext" type="button" aria-label="Next">›</button></div></div>
+<div class="rail" id="rail"></div>
+</div></section>
+
+<section id="transfers" style="padding-top:0"><div class="wrap">
+<div class="railhead"><div><h2 data-i="h2tr"></h2><p class="lead" data-i="ltr"></p></div>
+<div class="arrows"><button class="arr" id="tprev" type="button" aria-label="Previous">‹</button><button class="arr" id="tnext" type="button" aria-label="Next">›</button></div></div>
+<div class="rail" id="trail"></div>
+</div></section>
+
+<section id="packages" style="padding-top:0"><div class="wrap">
+<h2 data-i="h2p"></h2><p class="lead" data-i="lp"></p>
+<div class="pk">
+<div class="card"><h3 data-i="p1t"></h3><p data-i="p1d"></p><div class="price"><small>6 <span data-i="days"></span></small></div><div class="cbtns"><a class="btn view" href="#package-1" data-i="vd"></a><a class="btn outl askw" target="_blank" rel="noopener" data-pk="1" data-i="ask" href="#"></a></div></div>
+<div class="card"><h3 data-i="p2t"></h3><p data-i="p2d"></p><div class="price"><small>5 <span data-i="days"></span></small></div><div class="cbtns"><a class="btn view" href="#package-2" data-i="vd"></a><a class="btn outl askw" target="_blank" rel="noopener" data-pk="2" data-i="ask" href="#"></a></div></div>
+<div class="card"><h3 data-i="p3t"></h3><p data-i="p3d"></p><div class="price"><small>8 <span data-i="days"></span></small></div><div class="cbtns"><a class="btn view" href="#package-3" data-i="vd"></a><a class="btn outl askw" target="_blank" rel="noopener" data-pk="3" data-i="ask" href="#"></a></div></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap"><h2 data-i="h2c2"></h2><a class="btn gold" href="#plan" data-i="cta"></a></div></section>
+<section class="reviews" id="reviews"><div class="wrap">
+<h2 data-i="h2rev"></h2><p class="lead" data-i="lrev"></p>
+<div class="revgrid" id="revgrid"></div>
+<div class="revacts"><button class="btn gold" id="revopen" type="button" data-i="wr"></button> <a class="revwa" id="revbtn" target="_blank" rel="noopener" href="#" data-i="revbtn"></a></div>
+<div class="revform hide rf" id="revform">
+<div class="row">
+<div><label for="rvn" data-i="rvn"></label><input id="rvn" maxlength="60" autocomplete="name"></div>
+<div><label for="rvco" data-i="rvco"></label><input id="rvco" maxlength="60"></div>
+<div><label for="rvtr" data-i="rvtr"></label><input id="rvtr" maxlength="80"></div>
+</div>
+<div class="rvrate"><span data-i="rvrate"></span> <span id="revstars" role="group"><button type="button" class="st" data-v="1" aria-label="1">★</button><button type="button" class="st" data-v="2" aria-label="2">★</button><button type="button" class="st" data-v="3" aria-label="3">★</button><button type="button" class="st" data-v="4" aria-label="4">★</button><button type="button" class="st" data-v="5" aria-label="5">★</button></span></div>
+<label for="rvt" data-i="rvt"></label><textarea id="rvt" rows="5" maxlength="600"></textarea>
+<input id="rvweb" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+<label class="chk2" for="rvc"><input type="checkbox" id="rvc"><span data-i="rvc"></span></label>
+<button class="btn gold" id="revsend" type="button" data-i="revsend"></button>
+<div id="revmsg" role="status"></div>
+</div>
+<div class="contactbar"><span data-i="cont"></span>
+<a id="cwa" target="_blank" rel="noopener" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>WhatsApp</a>
+<a id="cig" target="_blank" rel="noopener" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>Instagram</a>
+<a id="cfb" target="_blank" rel="noopener" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path style="fill:var(--bg)" d="M13.5 21v-7h2.4l.4-3h-2.8V9.3c0-.9.3-1.4 1.5-1.4h1.4V5.2c-.3 0-1.1-.1-2.1-.1-2.1 0-3.5 1.3-3.5 3.6V11H8.5v3h2.3v7z"/></svg>Facebook</a>
+<a id="ctk" target="_blank" rel="noopener" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>TikTok</a>
+<a id="cml" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 7l8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span id="cmt"></span></a></div>
+</div></section>
+</main>
+<main id="citypage" class="hide"><div class="wrap" style="padding-top:28px;padding-bottom:64px"><a class="back2" href="#cities" data-i="backc"></a><div id="cityview"></div></div></main>
+<main id="pkpage" class="hide"><div class="wrap" style="padding-top:28px;padding-bottom:64px"><a class="back2" href="#packages" data-i="backp"></a><div id="pkview"></div></div></main>
+<main id="tourpage" class="hide"><div class="wrap" style="padding-top:28px;padding-bottom:64px"><a class="back2" id="tback" href="#cities"></a><div id="tview"></div></div></main>
+<main id="planpage" class="hide">
+<section class="contact" id="plan-form"><div class="wrap"><a class="back" href="#top" data-i="back"></a>
+<h2 data-i="h2c"></h2><p class="lead" data-i="lc"></p>
+<div class="f">
+<fieldset><legend data-i="s1"></legend><div class="row">
+<div><label for="n" data-i="fn"></label><input id="n" autocomplete="name" maxlength="100"></div>
+<div><label for="e" data-i="fe"></label><input id="e" type="email" autocomplete="email" maxlength="150"></div>
+<div><label for="ph" data-i="phone"></label><input id="ph" type="tel" autocomplete="tel" maxlength="30"></div>
+</div></fieldset>
+<fieldset><legend data-i="s2"></legend><div class="row">
+<div><label for="sd" data-i="sd"></label><input id="sd" type="date"></div>
+<div><label for="du" data-i="dur"></label><input id="du" type="number" min="1" max="60" value="7"></div>
+<div><label for="g" data-i="fg"></label><input id="g" type="number" min="1" max="100" value="2"></div>
+<div><label for="bu" data-i="bud"></label><select id="bu"></select></div>
+</div></fieldset>
+<fieldset><legend data-i="s3"></legend><div class="chips" id="dch"></div></fieldset>
+<fieldset><legend data-i="s4"></legend><div class="chips" id="ich"></div></fieldset>
+<fieldset><legend data-i="s5"></legend><label for="mm" data-i="msgl"></label><textarea id="mm" rows="6" maxlength="1500"></textarea></fieldset>
+<div class="full"><label class="chk" for="c"><input type="checkbox" id="c"><span data-i="consent"></span></label><details class="priv"><summary data-i="privt"></summary><p data-i="priv"></p></details></div>
+<div class="full"><button class="btn gold" id="send" type="button" data-i="send"></button><a class="btn wa" id="wa" target="_blank" rel="noopener" href="#" data-i="wa"></a><div id="msg" role="status"></div></div>
+</div>
+</div></section>
+
+</main>
+<footer data-i="foot"></footer>
+
+<a id="wafab" class="wafab" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+<script>
+var T={
+en:{h2tr:"Private transport between cities",ltr:"Travel between destinations in a private car or minibus. Pick your route, or tell us a different one.",ttype:"Private car or minibus",tcust:"Another route?",tcustd:"Tell us where you want to go and we will arrange it.",trm:"Hello, I would like a private transfer from {a} to {b}.",trmc:"Hello, I need a private transfer on a different route.",askpm:"Hello, I would like to ask about the package “{p}”.",cont:"Contact us:",wr:"Write a review",rvn:"Your name",rvco:"Country (optional)",rvtr:"Your trip (optional)",rvrate:"Your rating",rvt:"Your review",rvc:"I agree that my name and review may be published on this site after approval.",revsend:"Submit review",rvok:"Thank you! Your review will appear after we approve it.",rverr:"Please add your name, a rating, a review of at least 10 characters, and tick the box.",rvfail:"Could not send your review. Please try again.",h2rev:"What our travelers say",lrev:"Words from guests about their trips with us.",revbtn:"Or send it on WhatsApp",revm:"Hello, I would like to share a review of my trip.",samp:"Sample",note:"Looking for something specific? We can arrange a custom tour for you.",notel:"Tell us on WhatsApp",notem:"Hello, I would like a custom tour in {c}.",hl:"Highlights",bring:"What to bring",bl:"Comfortable shoes, a hat, sunglasses and water.",bs:"Swimwear, a towel, sun cream and a hat.",plant:"Plan this trip",backct:"← Back to {c}",vd:"View details",itin:"Day by day",incl:"What’s included",inc1:"Hotels",inc2:"Internal transfers",inc3:"Entry tickets",inc4:"Private guide",inc5:"Full board on the cruise",dayw:"Day",durl:"Duration",destl:"Destinations",reqp:"Request on WhatsApp",reqm:"Hello, I would like to request the package “{p}”.",backp:"← Back to packages",h2cities:"Explore by city",lcities:"Swipe to see all cities, then press View to see their tours.",tn:"tours",view:"View",ask:"Ask on WhatsApp",askm:"Hello, I would like to ask about the tour “{t}” in {c}.",backc:"← Back to cities",day:"day",half:"Half day",back:"← Back to destinations",h2c2:"Ready to plan your Egypt trip?",s1:"1. Your details",s2:"2. Trip details",s3:"3. Preferred destinations (choose any)",s4:"4. Interests",s5:"5. Special requests",phone:"Phone / WhatsApp (optional)",sd:"Preferred start date",dur:"Duration (days)",bud:"Budget per person (USD)",msgl:"Messages, specific requests and notes",mph:"Dietary needs, mobility, celebrations, hotel preferences, anything else…",dests:["Cairo", "Giza", "Luxor", "Aswan", "Edfu", "Esna", "Kom Ombo", "Abu Simbel", "Hurghada", "Marsa Alam", "Sharm el-Sheikh", "Alexandria"],ints:["History & culture", "Adventure", "Luxury", "Nile cruises", "Family", "Local tours"],bo:["$800–1,500", "$1,500–2,500", "$2,500–4,000", "$4,000–6,000", "$6,000+", "Not sure yet"],consent:"I agree that Nile & Sea Journeys may store my details to reply to this request.",privt:"Privacy notice",priv:"We collect your name, email, destination and number of travelers only to answer your request and plan your trip. We do not sell your data. We keep it for up to 12 months, and you can ask us to see, correct or delete it by emailing privacy@yourdomain.com.",consentErr:"Please tick the box to agree.",wa:"Chat on WhatsApp",wam:"Hello, I would like to plan a trip to Egypt.",fail:"Could not send your request. Please try again or email us.",n1:"Destinations",n2:"Packages",n3:"Plan your trip",h1:"Temples on the Nile. Reefs on the Red Sea.",hp:"Private and small-group tours of Cairo, Luxor, Aswan, Hurghada, Marsa Alam and Sharm el-Sheikh, led by licensed local guides.",cta:"Plan your trip",h2d:"Six places, six very different Egypts",ld:"Pick a destination to see what you will do there and when to go.",season:"Best season",stay:"Suggested stay",tours:"Day tours per person",from:"from",days:"days",h2p:"Ready-made packages",lp:"Every package includes hotels, internal transfers, entry tickets and a private guide.",p1t:"Nile Classics",p1d:"Luxor and Aswan by land and river: Karnak, the Valley of the Kings, Philae and a felucca at sunset.",p2t:"Nile Cruise Luxor–Aswan",p2d:"Four nights on a five-star ship with the Edfu and Kom Ombo temples, and shore visits led by your guide.",p3t:"Nile and Sea",p3d:"Three days in Luxor, then four on the Red Sea at Marsa Alam with diving and snorkeling at Sharm El Luli camp.",h2c:"Tell us about your trip",lc:"Send your dates and interests. We reply within one working day with a draft itinerary and price.",fn:"Your name",fe:"Email",fd:"Destination",fg:"Travelers",all:"Several cities",send:"Request an itinerary",ok:"Thank you, {n}. We will email you at {e} within one working day.",err:"Enter your name and a valid email address.",foot:"© 2026 Nile & Sea Journeys · Licensed by the Egyptian Ministry of Tourism and Antiquities",title:"Nile & Sea Journeys – Egypt Tours"},
+tr:{h2tr:"Şehirler arası özel ulaşım",ltr:"Destinasyonlar arasında özel araç veya minibüsle seyahat edin. Güzergâhınızı seçin ya da bize farklı bir güzergâh söyleyin.",ttype:"Özel araç veya minibüs",tcust:"Başka bir güzergâh mı?",tcustd:"Nereye gitmek istediğinizi söyleyin, biz ayarlayalım.",trm:"Merhaba, {a} ile {b} arasında özel transfer istiyorum.",trmc:"Merhaba, farklı bir güzergâhta özel transfer istiyorum.",askpm:"Merhaba, “{p}” paketi hakkında bilgi almak istiyorum.",cont:"Bize ulaşın:",wr:"Yorum yaz",rvn:"Adınız",rvco:"Ülke (isteğe bağlı)",rvtr:"Geziniz (isteğe bağlı)",rvrate:"Puanınız",rvt:"Yorumunuz",rvc:"Adımın ve yorumumun onaydan sonra bu sitede yayınlanabileceğini kabul ediyorum.",revsend:"Yorumu gönder",rvok:"Teşekkürler! Yorumunuz onayladıktan sonra görünecek.",rverr:"Lütfen adınızı, bir puan ve en az 10 karakterlik bir yorum ekleyin, ardından kutuyu işaretleyin.",rvfail:"Yorumunuz gönderilemedi. Lütfen tekrar deneyin.",h2rev:"Yolcularımız ne diyor?",lrev:"Misafirlerimizin bizimle yaptıkları geziler hakkındaki sözleri.",revbtn:"Veya WhatsApp’tan gönderin",revm:"Merhaba, gezim hakkında yorum paylaşmak istiyorum.",samp:"Örnek",note:"Özel bir tur mu arıyorsunuz? Sizin için özel bir tur ayarlayabiliriz.",notel:"WhatsApp’tan bize yazın",notem:"Merhaba, {c} için özel bir tur istiyorum.",hl:"Öne çıkanlar",bring:"Yanınıza alın",bl:"Rahat ayakkabı, şapka, güneş gözlüğü ve su.",bs:"Mayo, havlu, güneş kremi ve şapka.",plant:"Bu geziyi planla",backct:"← {c} turlarına dön",vd:"Detayları gör",itin:"Gün gün program",incl:"Dahil olanlar",inc1:"Oteller",inc2:"Şehir içi transferler",inc3:"Giriş biletleri",inc4:"Özel rehber",inc5:"Gemide tam pansiyon",dayw:"Gün",durl:"Süre",destl:"Destinasyonlar",reqp:"WhatsApp’tan talep et",reqm:"Merhaba, “{p}” paketini talep etmek istiyorum.",backp:"← Paketlere dön",h2cities:"Şehirlere göz atın",lcities:"Tüm şehirleri görmek için kaydırın, turlar için Görüntüle’ye basın.",tn:"tur",view:"Görüntüle",ask:"WhatsApp’tan sor",askm:"Merhaba, {c} şehrindeki “{t}” turu hakkında bilgi almak istiyorum.",backc:"← Şehirlere dön",day:"gün",half:"Yarım gün",back:"← Destinasyonlara dön",h2c2:"Mısır gezinizi planlamaya hazır mısınız?",s1:"1. Bilgileriniz",s2:"2. Gezi detayları",s3:"3. Tercih edilen destinasyonlar (istediğiniz kadar seçin)",s4:"4. İlgi alanları",s5:"5. Özel istekler",phone:"Telefon / WhatsApp (isteğe bağlı)",sd:"Tercih edilen başlangıç tarihi",dur:"Süre (gün)",bud:"Kişi başı bütçe (USD)",msgl:"Mesajlar, özel istekler ve notlar",mph:"Beslenme ihtiyaçları, hareket kısıtı, kutlamalar, otel tercihleri, eklemek istedikleriniz…",dests:["Kahire", "Giza", "Luksor", "Asvan", "Edfu", "Esna", "Kom Ombo", "Abu Simbel", "Hurgada", "Marsa Alem", "Şarm el-Şeyh", "İskenderiye"],ints:["Tarih ve kültür", "Macera", "Lüks", "Nil gemi turları", "Aile", "Yerel turlar"],bo:["800–1.500 $", "1.500–2.500 $", "2.500–4.000 $", "4.000–6.000 $", "6.000 $ üzeri", "Henüz emin değilim"],consent:"Nile & Sea Journeys’in bu talebi yanıtlamak için bilgilerimi saklamasını kabul ediyorum.",privt:"Gizlilik bildirimi",priv:"Adınızı, e-postanızı, destinasyonu ve kişi sayısını yalnızca talebinizi yanıtlamak ve gezinizi planlamak için topluyoruz. Verilerinizi satmıyoruz. En fazla 12 ay saklıyoruz; verilerinize erişmek, düzeltmek veya silinmesini istemek için privacy@yourdomain.com adresine yazabilirsiniz.",consentErr:"Devam etmek için kutuyu işaretleyin.",wa:"WhatsApp’tan yaz",wam:"Merhaba, Mısır için bir gezi planlamak istiyorum.",fail:"İsteğiniz gönderilemedi. Lütfen tekrar deneyin veya bize e-posta gönderin.",n1:"Destinasyonlar",n2:"Paketler",n3:"Gezini planla",h1:"Nil’de tapınaklar. Kızıldeniz’de resifler.",hp:"Kahire, Luksor, Asvan, Hurgada, Marsa Alem ve Şarm el-Şeyh’te, lisanslı yerel rehberler eşliğinde özel ve küçük grup turları.",cta:"Gezini planla",h2d:"Altı yer, altı farklı Mısır",ld:"Orada neler yapacağınızı ve ne zaman gideceğinizi görmek için bir destinasyon seçin.",season:"En iyi mevsim",stay:"Önerilen kalış",tours:"Günübirlik tur, kişi başı",from:"başlangıç",days:"gün",h2p:"Hazır paketler",lp:"Her pakete oteller, şehir içi transferler, giriş biletleri ve özel rehber dahildir.",p1t:"Nil Klasikleri",p1d:"Luksor ve Asvan’da kara ve nehir yoluyla: Karnak, Krallar Vadisi, Philae ve gün batımında felucca.",p2t:"Luksor–Asvan Nil Gemisi",p2d:"Beş yıldızlı bir gemide dört gece; Edfu ve Kom Ombo tapınakları ve rehberinizle kıyı gezileri.",p3t:"Nil ve Deniz",p3d:"Luksor’da üç gün, ardından Kızıldeniz’de Marsa Alem’de Sharm El Luli kampında dalış ve şnorkelle dört gün.",h2c:"Gezinizi bize anlatın",lc:"Tarihlerinizi ve ilgi alanlarınızı gönderin. Bir iş günü içinde taslak program ve fiyatla dönüş yaparız.",fn:"Adınız",fe:"E-posta",fd:"Destinasyon",fg:"Kişi sayısı",all:"Birkaç şehir",send:"Program iste",ok:"Teşekkürler, {n}. Bir iş günü içinde {e} adresine e-posta göndereceğiz.",err:"Adınızı ve geçerli bir e-posta adresi girin.",foot:"© 2026 Nile & Sea Journeys · Mısır Turizm ve Eski Eserler Bakanlığı lisanslı",title:"Nile & Sea Journeys – Mısır Turları"},
+it:{h2tr:"Trasporto privato tra le città",ltr:"Spostati tra le destinazioni in auto privata o minibus. Scegli il tuo percorso o dicci un altro itinerario.",ttype:"Auto privata o minibus",tcust:"Un altro percorso?",tcustd:"Dicci dove vuoi andare e lo organizziamo noi.",trm:"Ciao, vorrei un transfer privato da {a} a {b}.",trmc:"Ciao, ho bisogno di un transfer privato su un altro percorso.",askpm:"Ciao, vorrei informazioni sul pacchetto “{p}”.",cont:"Contattaci:",wr:"Scrivi una recensione",rvn:"Il tuo nome",rvco:"Paese (facoltativo)",rvtr:"Il tuo viaggio (facoltativo)",rvrate:"La tua valutazione",rvt:"La tua recensione",rvc:"Accetto che il mio nome e la mia recensione possano essere pubblicati su questo sito dopo l’approvazione.",revsend:"Invia la recensione",rvok:"Grazie! La tua recensione apparirà dopo la nostra approvazione.",rverr:"Inserisci il tuo nome, una valutazione, una recensione di almeno 10 caratteri e spunta la casella.",rvfail:"Impossibile inviare la recensione. Riprova.",h2rev:"Cosa dicono i nostri viaggiatori",lrev:"Le parole degli ospiti sui loro viaggi con noi.",revbtn:"Oppure inviala su WhatsApp",revm:"Ciao, vorrei condividere una recensione del mio viaggio.",samp:"Esempio",note:"Cerchi qualcosa di specifico? Possiamo organizzare un tour su misura per te.",notel:"Scrivici su WhatsApp",notem:"Ciao, vorrei un tour su misura a {c}.",hl:"Punti salienti",bring:"Cosa portare",bl:"Scarpe comode, cappello, occhiali da sole e acqua.",bs:"Costume, asciugamano, crema solare e cappello.",plant:"Pianifica questo viaggio",backct:"← Torna ai tour: {c}",vd:"Vedi i dettagli",itin:"Giorno per giorno",incl:"Cosa è incluso",inc1:"Hotel",inc2:"Trasferimenti interni",inc3:"Biglietti d’ingresso",inc4:"Guida privata",inc5:"Pensione completa a bordo",dayw:"Giorno",durl:"Durata",destl:"Destinazioni",reqp:"Richiedi su WhatsApp",reqm:"Ciao, vorrei richiedere il pacchetto “{p}”.",backp:"← Torna ai pacchetti",h2cities:"Esplora per città",lcities:"Scorri per vedere tutte le città, poi premi Vedi per i loro tour.",tn:"tour",view:"Vedi",ask:"Chiedi su WhatsApp",askm:"Ciao, vorrei informazioni sul tour “{t}” a {c}.",backc:"← Torna alle città",day:"giorno",half:"Mezza giornata",back:"← Torna alle destinazioni",h2c2:"Pronto a pianificare il tuo viaggio in Egitto?",s1:"1. I tuoi dati",s2:"2. Dettagli del viaggio",s3:"3. Destinazioni preferite (scegline quante vuoi)",s4:"4. Interessi",s5:"5. Richieste speciali",phone:"Telefono / WhatsApp (facoltativo)",sd:"Data di partenza preferita",dur:"Durata (giorni)",bud:"Budget a persona (USD)",msgl:"Messaggi, richieste specifiche e note",mph:"Esigenze alimentari, mobilità, ricorrenze, hotel preferiti, altro…",dests:["Il Cairo", "Giza", "Luxor", "Assuan", "Edfu", "Esna", "Kom Ombo", "Abu Simbel", "Hurghada", "Marsa Alam", "Sharm el-Sheikh", "Alessandria"],ints:["Storia e cultura", "Avventura", "Lusso", "Crociere sul Nilo", "Famiglia", "Tour locali"],bo:["800–1.500 $", "1.500–2.500 $", "2.500–4.000 $", "4.000–6.000 $", "Oltre 6.000 $", "Non lo so ancora"],consent:"Accetto che Nile & Sea Journeys conservi i miei dati per rispondere a questa richiesta.",privt:"Informativa sulla privacy",priv:"Raccogliamo nome, email, destinazione e numero di viaggiatori solo per rispondere alla richiesta e organizzare il viaggio. Non vendiamo i tuoi dati. Li conserviamo al massimo 12 mesi e puoi chiederci di consultarli, correggerli o cancellarli scrivendo a privacy@yourdomain.com.",consentErr:"Seleziona la casella per accettare.",wa:"Scrivici su WhatsApp",wam:"Ciao, vorrei organizzare un viaggio in Egitto.",fail:"Invio non riuscito. Riprova o scrivici via email.",n1:"Destinazioni",n2:"Pacchetti",n3:"Pianifica il viaggio",h1:"Templi sul Nilo. Barriere coralline nel Mar Rosso.",hp:"Tour privati e in piccoli gruppi al Cairo, a Luxor, Assuan, Hurghada, Marsa Alam e Sharm el-Sheikh, con guide locali autorizzate.",cta:"Pianifica il viaggio",h2d:"Sei luoghi, sei Egitti diversi",ld:"Scegli una destinazione per vedere cosa fare e quando andare.",season:"Periodo migliore",stay:"Soggiorno consigliato",tours:"Escursioni giornaliere a persona",from:"da",days:"giorni",h2p:"Pacchetti pronti",lp:"Ogni pacchetto include hotel, trasferimenti interni, biglietti d’ingresso e guida privata.",p1t:"Classici del Nilo",p1d:"Luxor e Assuan via terra e via fiume: Karnak, la Valle dei Re, File e una feluca al tramonto.",p2t:"Crociera sul Nilo Luxor–Assuan",p2d:"Quattro notti su una nave a cinque stelle con i templi di Edfu e Kom Ombo e visite a terra con la tua guida.",p3t:"Nilo e Mare",p3d:"Tre giorni a Luxor, poi quattro sul Mar Rosso a Marsa Alam con immersioni e snorkeling al campo di Sharm El Luli.",h2c:"Raccontaci il tuo viaggio",lc:"Invia date e interessi. Rispondiamo entro un giorno lavorativo con un itinerario e un prezzo.",fn:"Il tuo nome",fe:"Email",fd:"Destinazione",fg:"Viaggiatori",all:"Più città",send:"Richiedi un itinerario",ok:"Grazie, {n}. Ti scriveremo a {e} entro un giorno lavorativo.",err:"Inserisci il tuo nome e un indirizzo email valido.",foot:"© 2026 Nile & Sea Journeys · Autorizzata dal Ministero egiziano del Turismo e delle Antichità",title:"Nile & Sea Journeys – Tour in Egitto"}};
+var D=[
+{id:"cairo",c:"#b9832f",g:"linear-gradient(#f3c27a,#fbe3b5)",f:150,x:{
+en:["Cairo","Pyramids and old Cairo","A huge, busy capital with the last surviving wonder of the ancient world on its edge.",["The Giza pyramids and the Sphinx","The Grand Egyptian Museum","Khan el-Khalili bazaar and Islamic Cairo"],"Oct–Apr","3 days"],
+tr:["Kahire","Piramitler ve eski Kahire","Kıyısında antik dünyanın günümüze ulaşan tek harikasını barındıran büyük ve hareketli bir başkent.",["Giza piramitleri ve Sfenks","Büyük Mısır Müzesi","Han el-Halili çarşısı ve İslami Kahire"],"Eki–Nis","3 gün"],
+it:["Il Cairo","Piramidi e Cairo antica","Una capitale enorme e vivace, con l’ultima meraviglia del mondo antico ancora in piedi ai margini.",["Le piramidi di Giza e la Sfinge","Il Grande Museo Egizio","Bazar Khan el-Khalili e Cairo islamica"],"ott–apr","3 giorni"]}},
+{id:"luxor",c:"#c2562d",g:"linear-gradient(#f0b46a,#f7d9a0)",f:210,x:{
+en:["Luxor","Ancient Thebes","The world’s largest open-air museum. Temples on the east bank, tombs on the west.",["Sunrise hot-air balloon over the west bank","Karnak Temple and its hall of 134 columns","Luxor Temple, lit up at night","Valley of the Kings and Hatshepsut’s temple","Medinet Habu, the Ramesseum and the Colossi of Memnon","Day trip to the temples of Dendera and Abydos","Nile cruise from Luxor to Aswan, with the Edfu and Kom Ombo temples"],"Oct–Apr","4 days"],
+tr:["Luksor","Antik Teb","Dünyanın en büyük açık hava müzesi. Doğu yakada tapınaklar, batı yakada mezarlar.",["Batı yakası üzerinde gündoğumu sıcak hava balonu","Karnak Tapınağı ve 134 sütunlu salonu","Geceleri ışıklandırılan Luksor Tapınağı","Krallar Vadisi ve Hatşepsut Tapınağı","Medinet Habu, Ramesseum ve Memnon Devleri","Dendera ve Abydos tapınaklarına günübirlik gezi","Luksor’dan Asvan’a Nil gemisi turu; Edfu ve Kom Ombo tapınakları"],"Eki–Nis","4 gün"],
+it:["Luxor","L’antica Tebe","Il più grande museo all’aperto del mondo. Templi sulla riva est, tombe sulla riva ovest.",["Mongolfiera all’alba sulla riva ovest","Tempio di Karnak e la sala dei 134 pilastri","Tempio di Luxor illuminato di notte","Valle dei Re e tempio di Hatshepsut","Medinet Habu, Ramesseo e Colossi di Memnone","Escursione in giornata ai templi di Dendera e Abido","Crociera sul Nilo da Luxor ad Assuan con i templi di Edfu e Kom Ombo"],"ott–apr","4 giorni"]}},
+{id:"aswan",c:"#0d8f8b",g:"linear-gradient(#7cc5d6,#d6eef2)",f:180,x:{
+en:["Aswan","Gateway to Nubia","A slower, greener city where the Nile runs between granite boulders, with Nubian villages and island temples.",["Philae Temple by motorboat","Felucca sail around Elephantine Island","Day trip to Abu Simbel"],"Oct–Mar","2–3 days"],
+tr:["Asvan","Nübye’nin kapısı","Nil’in granit kayalar arasından aktığı, Nubye köyleri ve ada tapınaklarıyla daha sakin ve yeşil bir şehir.",["Motorla Philae Tapınağı","Elephantine Adası çevresinde felucca gezisi","Abu Simbel günübirlik gezisi"],"Eki–Mar","2–3 gün"],
+it:["Assuan","Porta della Nubia","Una città più lenta e verde dove il Nilo scorre tra massi di granito, con villaggi nubiani e templi sulle isole.",["Tempio di File in motoscafo","Giro in feluca attorno all’isola Elefantina","Escursione in giornata ad Abu Simbel"],"ott–mar","2–3 giorni"]}},
+{id:"hurghada",c:"#1d8ab8",g:"linear-gradient(#5ec8e0,#0d7a9a)",f:230,x:{
+en:["Hurghada","Resort town on the Red Sea","Egypt’s main Red Sea resort, with boat trips to coral islands and easy flights from Europe.",["Boat day to Giftun Island","Dive and snorkel trips from the marina","Desert safari with a Bedouin dinner"],"Year-round","4 days"],
+tr:["Hurgada","Kızıldeniz tatil kenti","Mısır’ın başlıca Kızıldeniz tatil beldesi; mercan adalarına tekne turları ve Avrupa’dan kolay uçuşlar.",["Giftun Adası tekne turu","Marinadan dalış ve şnorkel turları","Çöl safarisi ve Bedevi akşam yemeği"],"Tüm yıl","4 gün"],
+it:["Hurghada","Località balneare sul Mar Rosso","La principale località balneare egiziana sul Mar Rosso, con gite in barca alle isole coralline e voli facili dall’Europa.",["Giornata in barca all’isola di Giftun","Immersioni e snorkeling dal porticciolo","Safari nel deserto con cena beduina"],"tutto l’anno","4 giorni"]}},
+{id:"marsa",c:"#e8643c",g:"linear-gradient(#2bb3b0,#0d6f87)",f:260,x:{
+en:["Marsa Alam","Red Sea coast","Quiet beaches and some of Egypt’s best reefs, with sea turtles in shallow bays.",["Snorkeling with turtles at Abu Dabbab","Dolphin watching at Sataya reef","Safari yacht trip along the coast"],"Year-round","4 days"],
+tr:["Marsa Alem","Kızıldeniz kıyısı","Sakin plajlar ve Mısır’ın en iyi resiflerinden bazıları; sığ koylarda deniz kaplumbağaları.",["Abu Dabbab’da kaplumbağalarla şnorkel","Sataya resifinde yunus gözlemi","Kıyı boyunca safari yat turu"],"Tüm yıl","4 gün"],
+it:["Marsa Alam","Costa del Mar Rosso","Spiagge tranquille e alcune delle migliori barriere coralline d’Egitto, con tartarughe marine nelle baie basse.",["Snorkeling con le tartarughe ad Abu Dabbab","Avvistamento dei delfini alla barriera di Sataya","Safari in yacht lungo la costa"],"tutto l’anno","4 giorni"]}},
+{id:"sharm",c:"#7a4fa0",g:"linear-gradient(#f2a97a,#2f8fa6)",f:250,x:{
+en:["Sharm el-Sheikh","Sinai and the reefs","Between the Sinai mountains and the sea, famous for the Ras Mohammed reefs and desert nights.",["Diving at Ras Mohammed National Park","Sunrise climb of Mount Sinai and St Catherine’s Monastery","Old Market and Naama Bay"],"Spring, autumn","4 days"],
+tr:["Şarm el-Şeyh","Sina ve resifler","Sina dağları ile deniz arasında; Ras Muhammed resifleri ve çöl geceleriyle ünlü.",["Ras Muhammed Milli Parkı’nda dalış","Sina Dağı’na gündoğumu tırmanışı ve Aziz Katarina Manastırı","Eski Pazar ve Naama Körfezi"],"İlkbahar, sonbahar","4 gün"],
+it:["Sharm el-Sheikh","Sinai e barriere coralline","Tra le montagne del Sinai e il mare, famosa per le barriere di Ras Mohammed e le notti nel deserto.",["Immersioni al Parco nazionale di Ras Mohammed","Salita all’alba sul Monte Sinai e monastero di Santa Caterina","Old Market e baia di Naama"],"primavera, autunno","4 giorni"]}}];
+var S={cairo:'<circle cx="320" cy="60" r="30" fill="#e8643c"/><path d="M40 250L140 110L240 250zM180 250L250 150L320 250z" fill="#c98b3e"/><path d="M0 250h400v50H0z" fill="#b97a3a"/>',
+luxor:'<circle cx="300" cy="70" r="34" fill="#e8643c"/><path d="M60 250V110h14v140zM130 250V90h14v160zM200 250V110h14v140z" fill="#7a5522"/><path d="M40 110h60M110 90h60M180 110h60" stroke="#5c3f18" stroke-width="10"/><path d="M0 250h400v50H0z" fill="#b97a3a"/>',
+aswan:'<circle cx="90" cy="70" r="30" fill="#ffd27a"/><ellipse cx="130" cy="210" rx="70" ry="38" fill="#6f6254"/><ellipse cx="270" cy="225" rx="55" ry="30" fill="#8a7a68"/><path d="M0 240Q100 220 200 240T400 240V300H0z" fill="#1d6d8a"/>',
+hurghada:'<circle cx="320" cy="70" r="32" fill="#ffd27a"/><path d="M150 200L190 110L230 200z" fill="#fff"/><path d="M130 205h120l-20 22H150z" fill="#7a4a22"/><path d="M0 235Q100 215 200 235T400 235V300H0z" fill="#fff" opacity=".25"/><path d="M0 265Q100 245 200 265T400 265V300H0z" fill="#fff" opacity=".2"/>',
+marsa:'<path d="M0 200Q100 170 200 200T400 200V300H0z" fill="#fff" opacity=".25"/><path d="M0 240Q100 210 200 240T400 240V300H0z" fill="#fff" opacity=".2"/><circle cx="300" cy="70" r="30" fill="#ffd27a"/>',
+sharm:'<circle cx="90" cy="70" r="28" fill="#ffd27a"/><path d="M0 220L90 130L150 190L240 110L330 200L400 150V230H0z" fill="#6a4a58"/><path d="M0 235Q100 215 200 235T400 235V300H0z" fill="#1d7f9a"/>'};
+var lang="en",cur=0,tabs=document.getElementById('tabs'),panel=document.getElementById('panel');
+try{var sv=localStorage.getItem('lang');if(T[sv])lang=sv}catch(e){}
+function render(){var t=T[lang];
+document.documentElement.lang=lang;document.title=t.title;document.getElementById('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t.wam);document.getElementById('wafab').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t.wam);document.getElementById('wafab').setAttribute('aria-label',t.wa);
+[].forEach.call(document.querySelectorAll('[data-i]'),function(el){el.textContent=t[el.getAttribute('data-i')]});
+[].forEach.call(document.querySelectorAll('#lang button'),function(b){b.setAttribute('aria-pressed',b.dataset.l==lang)});
+tabs.innerHTML='';
+D.forEach(function(d,i){var x=d.x[lang],b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');b.setAttribute('aria-selected',i==cur);b.style.setProperty('--c',d.c);b.innerHTML=x[0]+'<small>'+x[1]+'</small>';b.onclick=function(){cur=i;render()};tabs.appendChild(b)});
+var d=D[cur],x=d.x[lang];panel.style.setProperty('--grad',d.g);
+panel.innerHTML='<div class="art"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'+S[d.id]+'</svg></div><div class="info"><h3>'+x[0]+'</h3><p style="margin:0;color:var(--muted)">'+x[2]+'</p><ul>'+x[3].map(function(a){return'<li>'+a+'</li>'}).join('')+'</ul><div class="facts"><div><b>'+x[4]+'</b><span>'+t.season+'</span></div><div><b>'+x[5]+'</b><span>'+t.stay+'</span></div></div></div>';
+ph(panel.querySelector('.art'),d.id);
+var tl=document.querySelectorAll('#dch .nm'),q;for(q=0;q<tl.length;q++)tl[q].textContent=t.dests[q];
+tl=document.querySelectorAll('#ich .nm');for(q=0;q<tl.length;q++)tl[q].textContent=t.ints[q];
+var bu=document.getElementById('bu'),bv=bu.value||'5';bu.innerHTML=t.bo.map(function(o,i){return'<option value="'+i+'">'+o+'</option>'}).join('');bu.value=bv;
+document.getElementById('mm').placeholder=t.mph;
+updCards(t);updRev(t);updPk(t);updTr(t);if(cityIdx>=0&&!document.getElementById('citypage').classList.contains('hide'))renderCity();if(pkIdx>=0&&!document.getElementById('pkpage').classList.contains('hide'))renderPk();if(tcI>=0&&!document.getElementById('tourpage').classList.contains('hide'))renderTour();
+document.getElementById('msg').textContent=''}
+document.getElementById('lang').onclick=function(e){var l=e.target.dataset&&e.target.dataset.l;if(l){lang=l;try{localStorage.setItem('lang',l)}catch(x){}render()}};
+var DE=["Cairo","Giza","Luxor","Aswan","Edfu","Esna","Kom Ombo","Abu Simbel","Hurghada","Marsa Alam","Sharm el-Sheikh","Alexandria"],IE=["History & culture","Adventure","Luxury","Nile cruises","Family","Local tours"],BE=["$800–1,500","$1,500–2,500","$2,500–4,000","$4,000–6,000","$6,000+","Not sure yet"];
+var II=["📜","🧗","💎","🚢","👨‍👩‍👧","🧭"];
+function chips(id,arr,ic){document.getElementById(id).innerHTML=arr.map(function(a,i){return'<label class="tile"><input type="checkbox" value="'+i+'"><span class="ck" aria-hidden="true">✓</span>'+(ic?'<span class="ic" aria-hidden="true">'+ic[i]+'</span>':'')+'<span class="nm"></span></label>'}).join('')}
+chips('dch',DE,null);chips('ich',IE,II);
+function picked(id,arr){return[].map.call(document.querySelectorAll('#'+id+' input:checked'),function(x){return arr[+x.value]})}
+var WA="905012973060"; /* WhatsApp number: country code + number, no + or spaces */
+var ENDPOINT="/api/inquiries"; /* own backend. For Formspree use: https://formspree.io/f/YOUR_ID */
+document.getElementById('send').onclick=function(){var v=function(id){return document.getElementById(id).value.trim()},n=v('n'),e=v('e'),t=T[lang],m=document.getElementById('msg'),b=this;
+if(!(n&&/\S+@\S+/.test(e))){m.textContent=t.err;return}
+if(!document.getElementById('c').checked){m.textContent=t.consentErr;return}
+b.disabled=true;
+var data={name:n,email:e,phone:v('ph'),startDate:v('sd'),days:+v('du')||0,travelers:+v('g')||1,budget:BE[+document.getElementById('bu').value],destinations:picked('dch',DE),interests:picked('ich',IE),message:v('mm'),lang:lang,consent:true};
+fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)}).then(function(r){if(!r.ok)throw 0;m.textContent=t.ok.replace('{n}',n).replace('{e}',e)}).catch(function(){m.textContent=t.fail}).then(function(){b.disabled=false})};
+var TO={
+cairo:[
+[1,"Giza Pyramids & Sphinx|Walk the plateau with an Egyptologist guide.","Giza Piramitleri ve Sfenks|Plato boyunca Mısırbilimci rehberle yürüyüş.","Piramidi di Giza e Sfinge|Passeggiata sull’altopiano con una guida egittologa."],
+[1,"Grand Egyptian Museum|Tutankhamun’s treasures and the grand staircase.","Büyük Mısır Müzesi|Tutankhamon hazineleri ve büyük merdiven.","Grande Museo Egizio|I tesori di Tutankhamon e la grande scalinata."],
+[0.5,"Islamic Cairo & Khan el-Khalili|Mosques, old gates and the famous bazaar.","İslami Kahire ve Han el-Halili|Camiler, eski kapılar ve ünlü çarşı.","Cairo islamica e Khan el-Khalili|Moschee, antiche porte e il famoso bazar."],
+[1,"Memphis & Saqqara|The step pyramid and Egypt’s first capital.","Memfis ve Sakkara|Basamaklı piramit ve Mısır’ın ilk başkenti.","Menfi e Saqqara|La piramide a gradoni e la prima capitale d’Egitto."]],
+luxor:[
+[0.5,"Hot-air balloon at sunrise|Float over the west bank as the sun rises.","Gündoğumunda sıcak hava balonu|Güneş doğarken batı yakası üzerinde süzülün.","Mongolfiera all’alba|Sorvola la riva ovest al sorgere del sole."],
+[1,"Karnak & Luxor Temples|The great temple complex and the temple lit at night.","Karnak ve Luksor Tapınakları|Büyük tapınak kompleksi ve geceleri ışıklı tapınak.","Templi di Karnak e Luxor|Il grande complesso e il tempio illuminato di notte."],
+[1,"West Bank: Valley of the Kings|Royal tombs, Hatshepsut’s temple and the Colossi.","Batı Yakası: Krallar Vadisi|Kraliyet mezarları, Hatşepsut Tapınağı ve Memnon Devleri.","Riva ovest: Valle dei Re|Tombe reali, tempio di Hatshepsut e Colossi."],
+[1,"Dendera & Abydos temples|A day trip to two well-preserved temples.","Dendera ve Abydos tapınakları|İyi korunmuş iki tapınağa günübirlik gezi.","Templi di Dendera e Abido|Escursione in giornata a due templi ben conservati."],
+[5,"Nile cruise Luxor–Aswan|Four nights with Esna, Edfu and Kom Ombo stops.","Luksor–Asvan Nil gemisi|Dört gece; Esna, Edfu ve Kom Ombo durakları.","Crociera sul Nilo Luxor–Assuan|Quattro notti con soste a Esna, Edfu e Kom Ombo."]],
+aswan:[
+[1,"Philae Temple & High Dam|By boat to the temple of Isis.","Philae Tapınağı ve Yüksek Baraj|Isis Tapınağı’na tekneyle.","Tempio di File e Grande Diga|In barca al tempio di Iside."],
+[1,"Abu Simbel day trip|Ramses II’s rock temples on Lake Nasser.","Abu Simbel günübirlik gezisi|Nasır Gölü kıyısında II. Ramses’in kaya tapınakları.","Escursione ad Abu Simbel|I templi rupestri di Ramses II sul lago Nasser."],
+[0.5,"Felucca at sunset|Sail around Elephantine Island.","Gün batımında felucca|Elephantine Adası çevresinde yelken.","Feluca al tramonto|Navigazione attorno all’isola Elefantina."],
+[0.5,"Nubian village visit|Tea, crafts and a home-cooked meal.","Nubye köyü ziyareti|Çay, el sanatları ve ev yemeği.","Visita al villaggio nubiano|Tè, artigianato e un pasto casalingo."]],
+hurghada:[
+[1,"Giftun Island boat day|Snorkeling stops and a beach lunch.","Giftun Adası tekne günü|Şnorkel molaları ve plajda öğle yemeği.","Giornata in barca a Giftun|Soste per lo snorkeling e pranzo in spiaggia."],
+[0.5,"Desert safari & Bedouin dinner|Quad bikes, sunset and dinner under the stars.","Çöl safarisi ve Bedevi akşam yemeği|Quad, gün batımı ve yıldızlar altında yemek.","Safari nel deserto e cena beduina|Quad, tramonto e cena sotto le stelle."],
+[1,"Diving for beginners|Try a first dive with a certified instructor.","Yeni başlayanlar için dalış|Sertifikalı eğitmenle ilk dalışınız.","Immersioni per principianti|La tua prima immersione con un istruttore certificato."],
+[1,"White Island trip|A boat trip to a white-sand island with snorkeling and lunch.","Beyaz Ada gezisi|Beyaz kumlu bir adaya tekne gezisi; şnorkel ve öğle yemeği.","Gita all’Isola Bianca|Gita in barca a un’isola di sabbia bianca con snorkeling e pranzo."]],
+marsa:[
+[0.5,"Abu Dabbab turtle bay|Snorkel in a calm bay with sea turtles.","Abu Dabbab kaplumbağa koyu|Sakin bir koyda deniz kaplumbağalarıyla şnorkel.","Baia delle tartarughe di Abu Dabbab|Snorkeling in una baia calma con le tartarughe marine."],
+[1,"Dolphins at Sataya reef|A boat trip to watch dolphins.","Sataya resifinde yunuslar|Yunusları izlemek için tekne gezisi.","Delfini alla barriera di Sataya|Gita in barca per osservare i delfini."],
+[4,"Safari yacht trip|Four days on a safari yacht along the Red Sea coast, with snorkeling stops and nights on board.","Safari yat turu|Kızıldeniz kıyısında safari yatıyla dört gün; şnorkel molaları ve teknede geceleme.","Safari in yacht|Quattro giorni su uno yacht safari lungo la costa del Mar Rosso, con soste per lo snorkeling e notti a bordo."],
+[0.5,"Desert safari|Quad bikes, Bedouin tea and a sunset dinner in the desert.","Çöl safarisi|Quad, Bedevi çayı ve çölde gün batımı yemeği.","Safari nel deserto|Quad, tè beduino e cena al tramonto nel deserto."],
+[1,"Yacht trip|A day on a yacht along the coast with snorkeling stops and lunch on board.","Yat gezisi|Kıyı boyunca yatla bir gün; şnorkel molaları ve teknede öğle yemeği.","Gita in yacht|Una giornata in yacht lungo la costa con soste per lo snorkeling e pranzo a bordo."]],
+sharm:[
+[1,"Ras Mohammed National Park|Snorkel and dive on famous reefs.","Ras Muhammed Milli Parkı|Ünlü resiflerde şnorkel ve dalış.","Parco nazionale di Ras Mohammed|Snorkeling e immersioni su barriere famose."],
+[1,"Mount Sinai sunrise & St Catherine|Night climb, sunrise views and the monastery.","Sina Dağı gündoğumu ve Aziz Katarina|Gece tırmanışı, gündoğumu manzarası ve manastır.","Alba sul Monte Sinai e Santa Caterina|Salita notturna, vista all’alba e il monastero."],
+[0.5,"Naama Bay & Old Market|Evening stroll, shops and local food.","Naama Körfezi ve Eski Pazar|Akşam yürüyüşü, dükkânlar ve yerel yemekler.","Baia di Naama e Old Market|Passeggiata serale, negozi e cucina locale."]]};
+var cityIdx=-1,rail=document.getElementById('rail');
+function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function art(id){return'<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'+S[id]+'</svg>'}
+function phs(el,src,fail){var im=new Image();im.onload=function(){el.style.backgroundImage='url('+src+')';el.classList.add('has-photo')};if(fail)im.onerror=fail;im.src=src}
+var FOC={sharm:'62%'};
+function ph(el,id){phs(el,'images/cities/'+id+'.jpg');if(FOC[id])el.style.backgroundPosition='center '+FOC[id]}
+function wal(m){return'https://wa.me/'+WA+'?text='+encodeURIComponent(m)}
+function dur(n,t){return n==0.5?t.half:n+' '+(n==1?t.day:t.days)}
+rail.innerHTML=D.map(function(d){return'<article class="ccard"><div class="cimg" style="background-image:'+d.g+'">'+art(d.id)+'</div><div class="crow"><div><span class="cn"></span><small class="ct"></small></div><a class="btn view" href="#city-'+d.id+'"></a></div></article>'}).join('');
+[].forEach.call(rail.querySelectorAll('.cimg'),function(el,i){ph(el,D[i].id)});
+document.getElementById('rprev').onclick=function(){rail.scrollBy({left:-290,behavior:'smooth'})};
+document.getElementById('rnext').onclick=function(){rail.scrollBy({left:290,behavior:'smooth'})};
+function updCards(t){[].forEach.call(rail.children,function(c,i){var d=D[i];c.querySelector('.cn').textContent=d.x[lang][0];c.querySelector('.ct').textContent=TO[d.id].length+' '+t.tn;c.querySelector('.view').textContent=t.view})}
+function renderCity(){var t=T[lang],d=D[cityIdx],x=d.x[lang],k={en:1,tr:2,it:3}[lang],list=TO[d.id];
+document.getElementById('cityview').innerHTML='<div class="cimg big" style="background-image:'+d.g+'">'+art(d.id)+'</div><h1 class="cityname">'+esc(x[0])+'</h1><p class="lead" style="margin-bottom:6px">'+esc(x[2])+'</p><p class="cnt">'+list.length+' '+t.tn+'</p><div class="tours">'+list.map(function(o,i){var a=o[k].split('|');return'<div class="tour" data-go="#tour-'+d.id+'-'+TID[d.id][i]+'"><div class="timg" data-p="'+d.id+'-'+TID[d.id][i]+'" data-ix="'+i+'" style="background-image:'+d.g+'">'+art(d.id)+'</div><div class="tx"><span class="dur">'+dur(o[0],t)+'</span><h3><a class="tl" href="#tour-'+d.id+'-'+TID[d.id][i]+'">'+esc(a[0])+'</a></h3><p>'+esc(a[1])+'</p><span class="more">'+t.vd+' →</span></div><a class="btn ask" target="_blank" rel="noopener" href="'+wal(t.askm.replace('{t}',a[0]).replace('{c}',x[0]))+'">'+t.ask+'</a></div>'}).join('')+'</div><p class="note">'+esc(t.note)+' <a target="_blank" rel="noopener" href="'+wal(t.notem.replace('{c}',x[0]))+'">'+esc(t.notel)+'</a></p>';
+ph(document.querySelector('#cityview .cimg'),d.id);[].forEach.call(document.querySelectorAll('#cityview .timg'),function(el){var l=PH?((PH[d.id]&&PH[d.id][+el.dataset.ix])||[]):null;if(l){if(l.length)phs(el,phsrc(l[0]))}else phs(el,tsrc(el.dataset.p))});document.title=x[0]+' – '+t.title}
+document.getElementById('cityview').onclick=function(e){if(e.target.closest('.ask')||e.target.closest('a.tl'))return;var c=e.target.closest('[data-go]');if(c)location.hash=c.dataset.go};
+var PK=[
+{city:"luxor",n:6,ds:["Luxor","Aswan"],it:[
+["Arrive in Luxor|Transfer to your hotel and an evening walk by the Nile.","Karnak & Luxor Temples|A full day with your guide, ending with Luxor Temple lit at night.","West Bank|Valley of the Kings, Hatshepsut’s temple and the Colossi of Memnon.","Luxor to Aswan|Drive south with stops at the Edfu and Kom Ombo temples.","Aswan|Philae Temple by boat and a felucca sail at sunset.","Departure|Transfer to the airport."],
+["Luksor’a varış|Otele transfer ve Nil kıyısında akşam yürüyüşü.","Karnak ve Luksor Tapınakları|Rehberinizle tam gün; gece ışıklandırılmış Luksor Tapınağı ile bitiyor.","Batı Yakası|Krallar Vadisi, Hatşepsut Tapınağı ve Memnon Devleri.","Luksor’dan Asvan’a|Edfu ve Kom Ombo tapınaklarına uğrayarak güneye yolculuk.","Asvan|Tekneyle Philae Tapınağı ve gün batımında felucca gezisi.","Dönüş|Havalimanına transfer."],
+["Arrivo a Luxor|Trasferimento in hotel e passeggiata serale sul Nilo.","Templi di Karnak e Luxor|Giornata intera con la guida, con il tempio di Luxor illuminato di sera.","Riva ovest|Valle dei Re, tempio di Hatshepsut e Colossi di Memnone.","Da Luxor ad Assuan|Viaggio verso sud con soste ai templi di Edfu e Kom Ombo.","Assuan|Tempio di File in barca e giro in feluca al tramonto.","Partenza|Trasferimento in aeroporto."]]},
+{city:"luxor",n:5,ds:["Luxor","Aswan"],it:[
+["Embark in Luxor|Board your ship, visit Karnak Temple and set sail south.","Esna & Edfu|Cross the Esna lock and visit the Temple of Horus at Edfu.","Kom Ombo & Aswan|Visit the Kom Ombo temple, then arrive in Aswan.","Aswan|Philae Temple, the High Dam and a felucca at sunset.","Disembark|Breakfast on board and transfer to the airport."],
+["Luksor’da gemiye biniş|Gemiye yerleşin, Karnak Tapınağı’nı gezin ve güneye yelken açın.","Esna ve Edfu|Esna savağını geçin ve Edfu’daki Horus Tapınağı’nı gezin.","Kom Ombo ve Asvan|Kom Ombo Tapınağı’nı gezin, ardından Asvan’a varın.","Asvan|Philae Tapınağı, Yüksek Baraj ve gün batımında felucca.","Gemiden iniş|Gemide kahvaltı ve havalimanına transfer."],
+["Imbarco a Luxor|Sali sulla nave, visita il tempio di Karnak e naviga verso sud.","Esna ed Edfu|Attraversa la chiusa di Esna e visita il tempio di Horus a Edfu.","Kom Ombo e Assuan|Visita il tempio di Kom Ombo, poi arrivo ad Assuan.","Assuan|Tempio di File, la Grande Diga e una feluca al tramonto.","Sbarco|Colazione a bordo e trasferimento in aeroporto."]]},
+{city:"luxor",n:8,ds:["Luxor","Marsa Alam"],it:[
+["Arrive in Luxor|Hotel transfer and a relaxed first evening.","Karnak & Luxor Temples|Both great temples with your guide.","West Bank|Valley of the Kings and Hatshepsut’s temple.","To the Red Sea|Travel to Marsa Alam on the coast.","Snorkeling & diving|At Sharm El Luli camp: guided dives for certified divers, or snorkeling from the beach.","Free day|Relax at the camp, or add a yacht trip along the coast.","Desert safari|Quad bikes, Bedouin tea and a sunset dinner in the desert.","Departure|Transfer to the airport."],
+["Luksor’a varış|Otele transfer ve sakin bir ilk akşam.","Karnak ve Luksor Tapınakları|Rehberinizle iki büyük tapınak.","Batı Yakası|Krallar Vadisi ve Hatşepsut Tapınağı.","Kızıldeniz’e|Sahildeki Marsa Alem’e yolculuk.","Şnorkel ve dalış|Sharm El Luli kampında: sertifikalı dalgıçlar için rehberli dalışlar veya plajdan şnorkel.","Serbest gün|Kampta dinlenin veya kıyı boyunca yat gezisi ekleyin.","Çöl safarisi|Quad, Bedevi çayı ve çölde gün batımı yemeği.","Dönüş|Havalimanına transfer."],
+["Arrivo a Luxor|Trasferimento in hotel e prima serata rilassante.","Templi di Karnak e Luxor|I due grandi templi con la tua guida.","Riva ovest|Valle dei Re e tempio di Hatshepsut.","Verso il Mar Rosso|Viaggio fino a Marsa Alam, sulla costa.","Snorkeling e immersioni|Al campo di Sharm El Luli: immersioni guidate per subacquei brevettati, o snorkeling dalla spiaggia.","Giorno libero|Relax al campo, o aggiungi una gita in yacht lungo la costa.","Safari nel deserto|Quad, tè beduino e cena al tramonto nel deserto.","Partenza|Trasferimento in aeroporto."]]}];
+var pkIdx=-1;
+function dg(id){for(var i=0;i<D.length;i++)if(D[i].id==id)return D[i].g}
+function renderPk(){var t=T[lang],p=PK[pkIdx],k={en:0,tr:1,it:2}[lang],n=pkIdx+1,nm=p.ds.map(function(e){return t.dests[DE.indexOf(e)]});
+document.getElementById('pkview').innerHTML='<h1 class="cityname">'+esc(t['p'+n+'t'])+'</h1><p class="lead">'+esc(t['p'+n+'d'])+'</p><div class="pfacts"><div><b>'+p.n+' '+t.days+'</b><span>'+t.durl+'</span></div><div><b>'+esc(nm.join(' · '))+'</b><span>'+t.destl+'</span></div></div><h2>'+t.itin+'</h2>'+p.it[k].map(function(s,i){var a=s.split('|');return'<div class="day"><span class="dn">'+t.dayw+' '+(i+1)+'</span><div><h3>'+esc(a[0])+'</h3><p>'+esc(a[1])+'</p></div></div>'}).join('')+'<h2>'+t.incl+'</h2><ul class="inc"><li>'+[t.inc1,t.inc2,t.inc3,t.inc4].concat(pkIdx==1?[t.inc5]:[]).join('</li><li>')+'</li></ul><div class="acts"><a class="btn gold bigbtn" target="_blank" rel="noopener" href="'+wal(t.reqm.replace('{p}',t['p'+n+'t']))+'">'+t.reqp+'</a><button class="btn outl bigbtn" id="pkreq" type="button">'+t.plant+'</button></div>';
+document.title=t['p'+n+'t']+' – '+t.title}
+document.getElementById('pkview').onclick=function(e){if(!e.target.closest('#pkreq'))return;var p=PK[pkIdx],bx=document.querySelectorAll('#dch input'),mm=document.getElementById('mm');
+p.ds.forEach(function(x){var i=DE.indexOf(x);if(i>=0&&bx[i])bx[i].checked=true});
+document.getElementById('du').value=p.n;if(!mm.value)mm.value=T[lang]['p'+(pkIdx+1)+'t'];location.hash='#plan'};
+var DET={
+cairo:[
+["l","Stand at the foot of the last surviving wonder of the ancient world with a guide who explains what you see.|The three great pyramids of Giza|The Great Sphinx up close|Time for photos on the plateau","Antik dünyanın günümüze ulaşan tek harikasının eteğinde, gördüklerinizi anlatan bir rehberle durun.|Giza’nın üç büyük piramidi|Büyük Sfenks’i yakından görmek|Platoda fotoğraf molası","Ai piedi dell’ultima meraviglia del mondo antico, con una guida che spiega ciò che vedi.|Le tre grandi piramidi di Giza|La Grande Sfinge da vicino|Tempo per le foto sull’altopiano"],
+["l","A day through Egypt’s story, from the pharaohs to Tutankhamun’s treasures, in one of the world’s largest archaeological museums.|Tutankhamun’s collection|The Grand Staircase with its ancient statues|A guide to the story behind each hall","Firavunlardan Tutankhamon’un hazinelerine, dünyanın en büyük arkeoloji müzelerinden birinde Mısır’ın hikâyesi boyunca bir gün.|Tutankhamon koleksiyonu|Antik heykellerle Büyük Merdiven|Her salonun ardındaki hikâyeyi anlatan rehber","Una giornata nella storia dell’Egitto, dai faraoni ai tesori di Tutankhamon, in uno dei più grandi musei archeologici del mondo.|La collezione di Tutankhamon|La Grande Scalinata con le statue antiche|Una guida che racconta la storia di ogni sala"],
+["l","Wander through old mosques, historic gates and narrow streets, then browse the famous bazaar.|Historic mosques and gates|The Khan el-Khalili bazaar|Time to shop, sip tea and taste local food","Eski camiler, tarihi kapılar ve dar sokaklarda dolaşın, ardından ünlü çarşıya göz atın.|Tarihi camiler ve kapılar|Han el-Halili çarşısı|Alışveriş, çay ve yerel lezzetler için zaman","Passeggia tra antiche moschee, porte storiche e vicoli stretti, poi esplora il famoso bazar.|Moschee e porte storiche|Il bazar Khan el-Khalili|Tempo per acquisti, tè e cucina locale"],
+["l","Visit Egypt’s first capital and the Step Pyramid, one of the oldest large stone buildings in the world.|The Step Pyramid at Saqqara|The open-air museum at Memphis|Ancient tombs and monuments with your guide","Mısır’ın ilk başkentini ve dünyanın en eski büyük taş yapılarından biri olan Basamaklı Piramit’i ziyaret edin.|Sakkara’daki Basamaklı Piramit|Memfis açık hava müzesi|Rehberinizle antik mezarlar ve anıtlar","Visita la prima capitale d’Egitto e la Piramide a gradoni, una delle più antiche grandi costruzioni in pietra del mondo.|La Piramide a gradoni a Saqqara|Il museo all’aperto di Menfi|Tombe e monumenti antichi con la tua guida"]],
+luxor:[
+["l","Rise before dawn and drift over temples, farmland and the Nile as the sun comes up.|Sunrise over the west bank|Views of the temples and the Nile|A calm, quiet flight","Şafak sökmeden kalkın ve güneş doğarken tapınakların, tarım arazilerinin ve Nil’in üzerinde süzülün.|Batı yakasında gündoğumu|Tapınakların ve Nil’in manzarası|Sakin ve sessiz bir uçuş","Alzati prima dell’alba e vola su templi, campi e Nilo mentre sorge il sole.|L’alba sulla riva ovest|Vista sui templi e sul Nilo|Un volo calmo e silenzioso"],
+["l","Spend the day in two of Egypt’s greatest temples, then see Luxor Temple lit up in the evening.|Karnak’s hall of 134 columns|The great pylons and sphinxes|Luxor Temple lit up at night","Mısır’ın en büyük iki tapınağında bir gün geçirin, akşam ışıklandırılmış Luksor Tapınağı’nı görün.|Karnak’ın 134 sütunlu salonu|Büyük pilonlar ve sfenksler|Geceleri ışıklandırılmış Luksor Tapınağı","Trascorri la giornata in due dei più grandi templi d’Egitto, poi vedi il tempio di Luxor illuminato la sera.|La sala dei 134 pilastri di Karnak|I grandi piloni e le sfingi|Il tempio di Luxor illuminato di notte"],
+["l","Cross the Nile to the royal tombs and temples of the west bank.|The Valley of the Kings|Hatshepsut’s temple|The Colossi of Memnon","Nil’i geçip batı yakasındaki kraliyet mezarlarına ve tapınaklara gidin.|Krallar Vadisi|Hatşepsut Tapınağı|Memnon Devleri","Attraversa il Nilo per le tombe reali e i templi della riva ovest.|La Valle dei Re|Il tempio di Hatshepsut|I Colossi di Memnone"],
+["l","A day trip north to two well-preserved temples.|Dendera and its detailed ceiling carvings|Abydos and the temple of Seti I|Quieter sites away from the main crowds","İyi korunmuş iki tapınağa kuzeye günübirlik gezi.|Dendera ve ayrıntılı tavan oymaları|Abydos ve I. Seti Tapınağı|Ana kalabalıklardan uzak, daha sakin yerler","Escursione in giornata verso nord a due templi ben conservati.|Dendera e i suoi dettagliati rilievi sul soffitto|Abido e il tempio di Seti I|Siti più tranquilli, lontani dalla folla"],
+["l","Four nights on the river between Luxor and Aswan, with stops at the temples of Esna, Edfu and Kom Ombo.|Sailing between Luxor and Aswan|Temples at Esna, Edfu and Kom Ombo|Meals and nights on board","Luksor ile Asvan arasında nehirde dört gece; Esna, Edfu ve Kom Ombo tapınaklarında duraklar.|Luksor ile Asvan arasında yelken|Esna, Edfu ve Kom Ombo tapınakları|Gemide yemekler ve geceler","Quattro notti sul fiume tra Luxor e Assuan, con soste ai templi di Esna, Edfu e Kom Ombo.|Navigazione tra Luxor e Assuan|Templi di Esna, Edfu e Kom Ombo|Pasti e notti a bordo"]],
+aswan:[
+["l","Cross to the island temple of Isis by boat, then see the High Dam.|A boat ride to Philae Temple|The temple of Isis|The High Dam and Lake Nasser","Tekneyle Isis’in ada tapınağına geçin, ardından Yüksek Baraj’ı görün.|Philae Tapınağı’na tekne yolculuğu|Isis Tapınağı|Yüksek Baraj ve Nasır Gölü","Raggiungi in barca il tempio di Iside sull’isola, poi vedi la Grande Diga.|In barca al tempio di File|Il tempio di Iside|La Grande Diga e il lago Nasser"],
+["l","A day trip south to Ramses II’s two great rock temples beside Lake Nasser.|The Great Temple of Ramses II|The smaller temple of Nefertari|Views over Lake Nasser","Nasır Gölü kıyısındaki II. Ramses’in iki büyük kaya tapınağına güneye günübirlik gezi.|II. Ramses’in Büyük Tapınağı|Nefertari’nin küçük tapınağı|Nasır Gölü manzarası","Escursione in giornata verso sud ai due grandi templi rupestri di Ramses II sul lago Nasser.|Il Grande Tempio di Ramses II|Il tempio più piccolo di Nefertari|Vista sul lago Nasser"],
+["l","Sail the Nile at sunset on a traditional felucca.|A traditional sailing boat|Views of Elephantine Island|Sunset over the river","Gün batımında geleneksel bir feluccayla Nil’de yelken açın.|Geleneksel bir yelkenli tekne|Elephantine Adası manzarası|Nehir üzerinde gün batımı","Naviga sul Nilo al tramonto su una tradizionale feluca.|Una barca a vela tradizionale|Vista sull’isola Elefantina|Il tramonto sul fiume"],
+["l","Visit a Nubian village for tea, crafts and a home-cooked meal.|Colorful Nubian houses|Local crafts and traditions|A meal prepared by a local family","Çay, el sanatları ve ev yemeği için bir Nubye köyünü ziyaret edin.|Renkli Nubye evleri|Yerel el sanatları ve gelenekler|Yerel bir ailenin hazırladığı yemek","Visita un villaggio nubiano per tè, artigianato e un pasto casalingo.|Le case nubiane colorate|Artigianato e tradizioni locali|Un pasto preparato da una famiglia del posto"]],
+hurghada:[
+["s","A boat day to the islands off Hurghada with snorkeling and a beach lunch.|Snorkeling stops over the reef|Time on the beach|Lunch by the sea","Hurgada açıklarındaki adalara şnorkel ve plajda öğle yemeğiyle tekne günü.|Resif üzerinde şnorkel molaları|Plajda vakit|Deniz kenarında öğle yemeği","Una giornata in barca alle isole davanti a Hurghada con snorkeling e pranzo in spiaggia.|Soste per lo snorkeling sulla barriera|Tempo in spiaggia|Pranzo in riva al mare"],
+["l","Ride quad bikes into the desert, watch the sunset and enjoy a Bedouin-style dinner under the stars.|A quad bike ride|Sunset over the desert mountains|A Bedouin-style dinner","Çöle quadlarla gidin, gün batımını izleyin ve yıldızlar altında Bedevi usulü akşam yemeğinin tadını çıkarın.|Quad sürüşü|Çöl dağlarında gün batımı|Bedevi usulü akşam yemeği","Vai nel deserto in quad, guarda il tramonto e gusta una cena in stile beduino sotto le stelle.|Un giro in quad|Il tramonto sulle montagne del deserto|Una cena in stile beduino"],
+["s","Take your first dive with a certified instructor in calm water.|A short briefing before you dive|A certified instructor by your side|A first look at the reef","Sakin suda sertifikalı bir eğitmenle ilk dalışınızı yapın.|Dalıştan önce kısa bir bilgilendirme|Yanınızda sertifikalı bir eğitmen|Resife ilk bakış","Fai la tua prima immersione con un istruttore certificato in acque calme.|Un breve briefing prima dell’immersione|Un istruttore certificato al tuo fianco|Un primo sguardo alla barriera"],
+["s","A boat trip to a white-sand island with snorkeling and lunch.|A white-sand island|Snorkeling in clear water|Lunch on the trip","Beyaz kumlu bir adaya şnorkel ve öğle yemeğiyle tekne gezisi.|Beyaz kumlu bir ada|Berrak suda şnorkel|Gezide öğle yemeği","Gita in barca a un’isola di sabbia bianca con snorkeling e pranzo.|Un’isola di sabbia bianca|Snorkeling in acque limpide|Pranzo durante la gita"]],
+marsa:[
+["s","Snorkel in a calm, shallow bay known for its sea turtles.|Sea turtles in their natural habitat|Calm, shallow water|Easy for beginners","Deniz kaplumbağalarıyla bilinen sakin ve sığ bir koyda şnorkel yapın.|Doğal ortamlarında deniz kaplumbağaları|Sakin ve sığ su|Yeni başlayanlar için kolay","Fai snorkeling in una baia calma e poco profonda, nota per le tartarughe marine.|Tartarughe marine nel loro habitat naturale|Acqua calma e bassa|Facile per i principianti"],
+["s","A boat trip to Sataya reef to watch dolphins in the open sea.|Dolphin watching|Time on the water along the reef|A day on the Red Sea","Açık denizde yunusları izlemek için Sataya resifine tekne gezisi.|Yunus gözlemi|Resif boyunca suda vakit|Kızıldeniz’de bir gün","Gita in barca alla barriera di Sataya per osservare i delfini in mare aperto.|Avvistamento dei delfini|Tempo in acqua lungo la barriera|Una giornata sul Mar Rosso"],
+["s","Spend four days on a safari yacht, sailing the Red Sea coast and stopping at reefs to snorkel.|Sailing the Red Sea coast by yacht|Snorkeling stops at the reefs|Nights on board","Bir safari yatında dört gün geçirin, Kızıldeniz kıyısında yelken açın ve resiflerde şnorkel için durun.|Yatla Kızıldeniz kıyısında yelken|Resiflerde şnorkel molaları|Teknede geceleme","Trascorri quattro giorni su uno yacht safari, navigando lungo la costa del Mar Rosso e fermandoti sulle barriere per fare snorkeling.|Navigazione lungo la costa del Mar Rosso in yacht|Soste per lo snorkeling sulle barriere|Notti a bordo"],
+["l","Ride into the desert, stop for Bedouin tea and enjoy dinner at sunset.|A quad bike ride|Bedouin tea|A sunset dinner in the desert","Çöle doğru sürün, Bedevi çayı için durun ve gün batımında akşam yemeğinin tadını çıkarın.|Quad sürüşü|Bedevi çayı|Çölde gün batımı yemeği","Vai nel deserto, fermati per il tè beduino e goditi la cena al tramonto.|Un giro in quad|Tè beduino|Una cena al tramonto nel deserto"],
+["s","Spend a day on a yacht along the coast with snorkeling stops and lunch on board.|Cruising the coast by yacht|Snorkeling stops|Lunch on board","Kıyı boyunca yatla bir gün; şnorkel molaları ve teknede öğle yemeği.|Yatla kıyı turu|Şnorkel molaları|Teknede öğle yemeği","Trascorri una giornata in yacht lungo la costa con soste per lo snorkeling e pranzo a bordo.|Navigazione lungo la costa in yacht|Soste per lo snorkeling|Pranzo a bordo"]],
+sharm:[
+["s","Snorkel or dive on the famous reefs of Ras Mohammed National Park.|Reefs inside the national park|Snorkeling and diving options|Clear water and marine life","Ras Muhammed Milli Parkı’nın ünlü resiflerinde şnorkel veya dalış yapın.|Milli park içindeki resifler|Şnorkel ve dalış seçenekleri|Berrak su ve deniz yaşamı","Fai snorkeling o immersioni sulle famose barriere del Parco nazionale di Ras Mohammed.|Barriere dentro il parco nazionale|Snorkeling e immersioni|Acqua limpida e vita marina"],
+["l","A night climb to watch the sunrise from Mount Sinai, then visit St Catherine’s Monastery.|The night climb|Sunrise from the summit|St Catherine’s Monastery","Sina Dağı’nda gündoğumunu izlemek için gece tırmanışı, ardından Aziz Katarina Manastırı ziyareti.|Gece tırmanışı|Zirveden gündoğumu|Aziz Katarina Manastırı","Salita notturna per l’alba sul Monte Sinai, poi visita al monastero di Santa Caterina.|La salita notturna|L’alba dalla cima|Il monastero di Santa Caterina"],
+["l","An evening out in Sharm: stroll the bay, browse the Old Market and try local food.|Naama Bay promenade|Shops in the Old Market|Local food and tea","Şarm’da bir akşam: koyda yürüyün, Eski Pazar’a göz atın ve yerel yemekleri deneyin.|Naama Körfezi yürüyüş yolu|Eski Pazar’daki dükkânlar|Yerel yemek ve çay","Una serata a Sharm: passeggia sulla baia, esplora l’Old Market e assaggia la cucina locale.|La passeggiata di Naama Bay|I negozi dell’Old Market|Cucina locale e tè"]]};
+var TID={};for(var _c in TO)TID[_c]=TO[_c].map(function(_,i){return i+1});var PH=null;function phsrc(p){return(/^data:image|^https?:\/\//.test(p)?p:'images/'+p)}
+try{var SAVED=JSON.parse(localStorage.getItem('nileSeaTours')||'null');if(SAVED){TO={};DET={};TID={};PH={};for(var _s in SAVED){var pub=SAVED[_s].filter(function(t){return t.published});TO[_s]=pub.map(function(t){return[t.dur,t.en.title+'|'+t.en.desc,t.tr.title+'|'+t.tr.desc,t.it.title+'|'+t.it.desc]});DET[_s]=pub.map(function(t){return[t.kind,t.en.overview+'|'+t.en.h.join('|'),t.tr.overview+'|'+t.tr.h.join('|'),t.it.overview+'|'+t.it.h.join('|')]});TID[_s]=pub.map(function(t){return t.id});PH[_s]=pub.map(function(t){return t.photos||[]})}}}catch(_e){}
+var tcI=-1,tnI=-1;
+function tsrc(k){return'images/tours/'+k+'.jpg'}
+function renderTour(){var t=T[lang],d=D[tcI],x=d.x[lang],k={en:1,tr:2,it:3}[lang],o=TO[d.id][tnI],a=o[k].split('|'),dt=DET[d.id][tnI],m=dt[k].split('|');
+document.getElementById('tview').innerHTML='<div class="slider" id="slider"><div class="cimg big xl" style="background-image:'+d.g+'">'+art(d.id)+'</div><button class="sl prev" type="button" aria-label="Previous photo" hidden>‹</button><button class="sl next" type="button" aria-label="Next photo" hidden>›</button><div class="dots" id="sldots"></div></div><h1 class="cityname">'+esc(a[0])+'</h1><p class="cnt">'+esc(x[0])+' · '+dur(o[0],t)+'</p><p class="lead">'+esc(m[0])+'</p><h2>'+t.hl+'</h2><ul class="inc">'+m.slice(1).map(function(h){return'<li>'+esc(h)+'</li>'}).join('')+'</ul><h2>'+t.bring+'</h2><p class="lead">'+esc(dt[0]=='s'?t.bs:t.bl)+'</p><div class="acts"><a class="btn gold bigbtn" target="_blank" rel="noopener" href="'+wal(t.askm.replace('{t}',a[0]).replace('{c}',x[0]))+'">'+t.ask+'</a><button class="btn outl bigbtn" id="tplan" type="button">'+t.plant+'</button></div>';
+var bk=document.getElementById('tback');bk.href='#city-'+d.id;bk.textContent=t.backct.replace('{c}',x[0]);
+initSlides(d.id,tnI);
+document.title=a[0]+' – '+t.title}
+document.getElementById('tview').onclick=function(e){if(!e.target.closest('#tplan'))return;var d=D[tcI],k={en:1,tr:2,it:3}[lang],ti=DE.indexOf(d.x.en[0]),bx=document.querySelectorAll('#dch input'),mm=document.getElementById('mm');
+if(ti>=0&&bx[ti])bx[ti].checked=true;if(!mm.value)mm.value=TO[d.id][tnI][k].split('|')[0];location.hash='#plan'};
+/* Reviews: replace these sample entries with real customer reviews, and delete sample:true */
+var REV=[
+{n:"Sarah",c:["United Kingdom","Birleşik Krallık","Regno Unito"],r:5,pk:1, sample:true,x:["Our guide knew every temple inside out. Karnak at sunset was the highlight, and everything ran on time.","Rehberimiz her tapınağı çok iyi biliyordu. Gün batımında Karnak en güzel andı ve her şey zamanında ilerledi.","La nostra guida conosceva ogni tempio alla perfezione. Karnak al tramonto è stato il momento più bello e tutto è stato puntuale."]},
+{n:"Marco",c:["Italy","İtalya","Italia"],r:5,city:"hurghada",sample:true,x:["A relaxed boat day with snorkeling and a lovely lunch. The team looked after us the whole time.","Şnorkel ve güzel bir öğle yemeğiyle rahat bir tekne günü. Ekip bizimle baştan sona ilgilendi.","Una giornata in barca rilassante con snorkeling e un ottimo pranzo. Il team si è preso cura di noi per tutto il tempo."]},
+{n:"Ayşe",c:["Türkiye","Türkiye","Turchia"],r:5,pk:2,sample:true,x:["Smooth organization from the first message to the airport. The cruise and the temples at Edfu and Kom Ombo were wonderful.","İlk mesajdan havalimanına kadar sorunsuz bir organizasyon. Gemi turu ve Edfu ile Kom Ombo tapınakları harikaydı.","Organizzazione perfetta dal primo messaggio all’aeroporto. La crociera e i templi di Edfu e Kom Ombo sono stati meravigliosi."]}];
+var LIVE=[],rv=0,RMODE=ENDPOINT===''?'demo':(ENDPOINT.charAt(0)=='/'?'live':'off');
+function updRev(t){var k={en:0,tr:1,it:2}[lang],list=LIVE.concat(REV.filter(function(v){return!v.sample}));if(!list.length)list=REV;
+document.getElementById('revgrid').innerHTML=list.map(function(v){var live=!v.x,trip=live?(v.trip||''):(v.pk?t['p'+v.pk+'t']:D.filter(function(d){return d.id==v.city})[0].x[lang][0]),txt=live?v.t:v.x[k],ctry=live?(v.c||''):v.c[k],r=Math.max(1,Math.min(5,Number(v.r)||5)),meta=[ctry,trip].filter(Boolean).join(' · ');
+return'<article class="rev">'+(v.sample?'<span class="tag">'+t.samp+'</span>':'')+'<div class="stars" aria-label="'+r+'/5">'+'★★★★★'.slice(0,r)+'</div><p>“'+esc(txt)+'”</p><div class="who"><b>'+esc(v.n)+'</b><span>'+esc(meta)+'</span></div></article>'}).join('');
+document.getElementById('revbtn').href=wal(t.revm);document.getElementById('cwa').href=wal(t.wam);
+document.getElementById('revopen').style.display=RMODE=='off'?'none':''}
+function stars(){[].forEach.call(document.querySelectorAll('#revstars .st'),function(x){x.classList.toggle('on',+x.dataset.v<=rv)})}
+document.getElementById('revopen').onclick=function(){document.getElementById('revform').classList.toggle('hide')};
+[].forEach.call(document.querySelectorAll('#revstars .st'),function(b){b.onclick=function(){rv=+b.dataset.v;stars()}});
+document.getElementById('revsend').onclick=function(){var t=T[lang],v=function(id){return document.getElementById(id).value.trim()},m=document.getElementById('revmsg'),b=this;
+if(!v('rvn')||rv<1||v('rvt').length<10||!document.getElementById('rvc').checked){m.textContent=t.rverr;return}
+if(RMODE=='demo'){m.textContent=t.rvok;return}
+b.disabled=true;
+fetch('/api/reviews',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:v('rvn'),country:v('rvco'),trip:v('rvtr'),rating:rv,text:v('rvt'),website:v('rvweb'),lang:lang,consent:true})}).then(function(r){if(!r.ok)throw 0;m.textContent=t.rvok;['rvn','rvco','rvtr','rvt'].forEach(function(i){document.getElementById(i).value=''});document.getElementById('rvc').checked=false;rv=0;stars()}).catch(function(){m.textContent=t.rvfail}).then(function(){b.disabled=false})};
+if(RMODE=='live')fetch('/api/tours').then(function(r){return r.ok?r.json():null}).then(function(a){if(!a||!a.TO||!a.TID)return;TO=a.TO;DET=a.DET;TID=a.TID;PH=a.PH;if(location.hash.indexOf('#tour-')==0)route();else render()}).catch(function(){});
+if(RMODE=='live')fetch('/api/reviews').then(function(r){return r.json()}).then(function(a){LIVE=Array.isArray(a)?a:[];updRev(T[lang])}).catch(function(){});
+var TFOC={'luxor-3-3':'18%','luxor-5':'60%','hurghada-1':'65%','luxor-1':'22%','aswan-2':'80%','aswan-3':'85%','aswan-4':'55%','cairo-4':'30%'},slTok=0,slImgs=[],slI=0,slKey='';
+function probe(src,ok,no){var im=new Image();im.onload=function(){ok(src)};im.onerror=no;im.src=src}
+function dots(){[].forEach.call(document.querySelectorAll('#sldots .dt'),function(b){b.classList.toggle('on',+b.dataset.i==slI)})}
+function go(i,instant){if(!slImgs.length)return;slI=(i+slImgs.length)%slImgs.length;var el=document.querySelector('#tview .cimg');if(!el)return;
+var apply=function(){el.style.backgroundImage='url('+slImgs[slI]+')';el.classList.add('has-photo');el.style.backgroundPosition='center '+(TFOC[slI?slKey+'-'+(slI+1):slKey]||'50%');dots()};
+if(instant)apply();else{el.style.opacity=.25;setTimeout(function(){apply();el.style.opacity=1},160)}}
+function setCtl(show){var s=document.getElementById('slider');if(!s)return;[].forEach.call(s.querySelectorAll('.sl'),function(b){b.hidden=!show});
+document.getElementById('sldots').innerHTML=show?slImgs.map(function(x,i){return'<button class="dt'+(i==slI?' on':'')+'" type="button" data-i="'+i+'" aria-label="'+(i+1)+'"></button>'}).join(''):''}
+function initSlides(id,idx){var tok=++slTok,key=id+'-'+TID[id][idx],el=document.querySelector('#tview .cimg');slImgs=[];slI=0;slKey=key;
+if(PH){var pl=(PH[id]&&PH[id][idx])||[];slImgs=pl.map(phsrc);if(!slImgs.length){ph(el,id);setCtl(false);return}go(0,true);setCtl(slImgs.length>1);return}
+function done(){if(tok!=slTok)return;if(!slImgs.length){ph(el,id);setCtl(false)}else setCtl(slImgs.length>1)}
+(function next(i){if(tok!=slTok)return;if(i>8)return done();probe(tsrc(i==1?key:key+'-'+i),function(s){if(tok!=slTok)return;slImgs.push(s);if(i==1)go(0,true);next(i+1)},done)})(1)}
+(function(){var tv=document.getElementById('tview'),sx=0;
+tv.addEventListener('click',function(e){var b=e.target.closest('.sl,.dt');if(!b||!slImgs.length)return;if(b.classList.contains('prev'))go(slI-1);else if(b.classList.contains('next'))go(slI+1);else go(+b.dataset.i)});
+tv.addEventListener('touchstart',function(e){sx=e.changedTouches[0].clientX},{passive:true});
+tv.addEventListener('touchend',function(e){if(!e.target.closest('#slider')||slImgs.length<2)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(slI+(dx<0?1:-1))},{passive:true});
+document.addEventListener('keydown',function(e){if(document.getElementById('tourpage').classList.contains('hide')||slImgs.length<2)return;if(e.key=='ArrowLeft')go(slI-1);else if(e.key=='ArrowRight')go(slI+1)})})();
+var CT={ig:'https://www.instagram.com/nile_sea_journeys/',fb:'https://www.facebook.com/profile.php?id=61596916032711',tk:'https://www.tiktok.com/@nile_sea_journeys',mail:'nileandsea41@gmail.com'}; /* put your real links here */
+document.getElementById('cig').href=CT.ig;document.getElementById('cfb').href=CT.fb;document.getElementById('ctk').href=CT.tk;document.getElementById('cml').href='mailto:'+CT.mail;document.getElementById('cmt').textContent=CT.mail;
+function updPk(t){[].forEach.call(document.querySelectorAll('.askw'),function(a){a.href=wal(t.askpm.replace('{p}',t['p'+a.dataset.pk+'t']))})}
+var TRR=[['cairo','hurghada'],['hurghada','luxor'],['luxor','aswan'],['marsa','luxor'],['hurghada','marsa'],['sharm','cairo']],trail=document.getElementById('trail');
+function dcol(id){for(var i=0;i<D.length;i++)if(D[i].id==id)return D[i].c}
+var CAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l1.6-4.2A2 2 0 0 1 8.5 6.5h7a2 2 0 0 1 1.9 1.3L19 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><rect x="3" y="12" width="18" height="5" rx="2" fill="currentColor"/><circle cx="7.5" cy="18" r="2" fill="currentColor"/><circle cx="16.5" cy="18" r="2" fill="currentColor"/></svg>';
+trail.innerHTML=TRR.map(function(r){return'<article class="ccard tcard"><div class="troute" style="background:linear-gradient(135deg,'+dcol(r[0])+','+dcol(r[1])+')">'+CAR+'<div class="rt"><b class="ra"></b><i>⇄</i><b class="rb"></b></div></div><div class="crow"><small class="tt"></small><a class="btn outl tw" target="_blank" rel="noopener" href="#" data-i="ask"></a></div></article>'}).join('')+'<article class="ccard tcard"><div class="troute" style="background:linear-gradient(135deg,#0f3b5f,#0d8f8b)">'+CAR+'<div class="rt"><b class="tcn"></b></div></div><div class="crow"><small class="tt tcd"></small><a class="btn outl tw" target="_blank" rel="noopener" href="#" data-i="ask"></a></div></article>';
+document.getElementById('tprev').onclick=function(){trail.scrollBy({left:-290,behavior:'smooth'})};
+document.getElementById('tnext').onclick=function(){trail.scrollBy({left:290,behavior:'smooth'})};
+function nm(id,t){for(var i=0;i<D.length;i++)if(D[i].id==id)return D[i].x[lang][0]}
+function updTr(t){var cs=trail.children;
+TRR.forEach(function(r,i){var c=cs[i],a=nm(r[0]),b=nm(r[1]);c.querySelector('.ra').textContent=a;c.querySelector('.rb').textContent=b;c.querySelector('.tt').textContent=t.ttype;c.querySelector('.tw').href=wal(t.trm.replace('{a}',a.replace(/^Il /,'')).replace('{b}',b.replace(/^Il /,'')))});
+var c=cs[TRR.length];c.querySelector('.tcn').textContent=t.tcust;c.querySelector('.tcd').textContent=t.tcustd;c.querySelector('.tw').href=wal(t.trmc)}
+/* Hero photo: used automatically when images/luxor-hero.jpg exists */
+(function(){var im=new Image();im.onload=function(){document.getElementById('top').classList.add('has-photo')};im.src='images/luxor-hero.jpg'})();
+render();
+function route(){var h=location.hash,p=h==='#plan',c=h.indexOf('#city-')==0,q=h.indexOf('#package-')==0,w=h.indexOf('#tour-')==0;
+if(c){cityIdx=-1;D.forEach(function(d,i){if('#city-'+d.id==h)cityIdx=i});c=cityIdx>=0}
+if(q){pkIdx=+h.slice(9)-1;q=pkIdx>=0&&pkIdx<PK.length}
+if(w){var r=h.slice(6),j=r.lastIndexOf('-'),id=r.slice(0,j);var tid=+r.slice(j+1);tcI=-1;D.forEach(function(d,i){if(d.id==id)tcI=i});tnI=tcI>=0?TID[D[tcI].id].indexOf(tid):-1;w=tcI>=0&&tnI>=0}
+document.getElementById('home').classList.toggle('hide',p||c||q||w);document.getElementById('planpage').classList.toggle('hide',!p);document.getElementById('citypage').classList.toggle('hide',!c);document.getElementById('pkpage').classList.toggle('hide',!q);document.getElementById('tourpage').classList.toggle('hide',!w);
+if(c)renderCity();else if(q)renderPk();else if(w)renderTour();else document.title=T[lang].title;
+var el=!p&&!c&&!q&&!w&&h.length>1&&document.getElementById(h.slice(1));if(el)el.scrollIntoView();else window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
