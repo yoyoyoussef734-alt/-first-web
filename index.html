@@ -193,9 +193,17 @@ footer{padding:26px 0;color:var(--muted);font-size:.9rem;text-align:center}
 .tours .tour{margin-bottom:0}
 @media (min-width:761px){.timg{flex:0 0 150px;height:110px}}
 @media (min-width:1180px){.tours{grid-template-columns:repeat(2,minmax(0,1fr))}.tours .tour .btn.ask{padding:9px 12px;font-size:.88rem}}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:nowrap}
-header.top nav{display:flex;align-items:center;gap:16px;flex-wrap:nowrap;white-space:nowrap}
-header.top .lang{display:flex;align-items:center;gap:6px;flex-shrink:0}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap}
+header.top nav{display:flex;align-items:center;gap:14px;flex-wrap:nowrap;min-width:0}
+header.top nav a{white-space:nowrap;flex-shrink:0}
+header.top .lang{display:inline-flex;align-items:center;gap:6px;flex-shrink:0}
+
+@media (max-width:900px){
+  header.top .wrap{flex-wrap:wrap;row-gap:8px}
+  header.top nav{order:3;width:100%;overflow-x:auto;scrollbar-width:none;gap:12px;padding-bottom:2px}
+  header.top nav::-webkit-scrollbar{display:none}
+  header.top .lang{order:2}
+}
 </style>
 </head>
 <body>
